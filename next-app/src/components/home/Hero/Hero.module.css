@@ -1,0 +1,299 @@
+/* Hero section */
+.hero {
+  height: 100vh;
+  min-height: 580px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.heroMobile {
+  height: calc(70vh + 1px);
+  min-height: 420px;
+  margin-top: -1px;
+}
+
+.heroBg {
+  position: absolute;
+  top: -28%;
+  left: -3%;
+  right: -3%;
+  bottom: -28%;
+  background-image: url("/assets/Temple.webp");
+  background-size: cover;
+  background-position: center 48%;
+  z-index: 0;
+}
+.heroMobile .heroBg {
+  top: -22%;
+  bottom: -22%;
+}
+
+/* Linear overlay */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.5) 0%,
+    rgba(0, 0, 0, 0.42) 45%,
+    rgba(0, 0, 0, 0.62) 100%
+  );
+}
+
+.heroContent {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  padding: 0 2rem;
+  margin-top: var(--nav-h);
+  max-width: 780px;
+  width: 92%;
+}
+
+/* Global hero typography (used via class names from globals.css) */
+:global(.hero-tag) {
+  font-family: "Cinzel", serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #ffb05a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  margin-bottom: 1.2rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+:global(.hero-tag)::before,
+:global(.hero-tag)::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: rgba(255, 154, 60, 0.75);
+}
+:global(.hero-brand) {
+  font-family: "Cinzel", serif;
+  font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.12;
+  margin-bottom: 0.6rem;
+  text-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.55),
+    0 4px 32px rgba(0, 0, 0, 0.35);
+}
+:global(.hero-h1) {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+  font-weight: 400;
+  font-style: italic;
+  color: #fff;
+  line-height: 1.35;
+  margin-bottom: 0.75rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+:global(.hero-h2) {
+  font-family: "Josefin Sans", sans-serif;
+  font-size: clamp(0.72rem, 1.1vw, 0.85rem);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 248, 220, 0.98);
+  margin-bottom: 2.4rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+:global(.hero-btns) {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cursor {
+  display: inline-block;
+  color: var(--gold-bright);
+  animation: blink 0.8s step-end infinite;
+  font-weight: 300;
+  margin-left: 1px;
+}
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Hero entrance (.hero-first-load) and the CTA spinning gold border
+   (.hero-cta-wrap) live in globals.css — @property/@keyframes that
+   only mutate a custom property don't register inside CSS modules
+   under Turbopack, which froze the rotation. */
+
+.hbtn {
+  padding: 1rem 2.8rem;
+  cursor: pointer;
+  font-family: "Cinzel", serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: all 0.28s;
+  border: none;
+  border-radius: 50px;
+  text-decoration: none;
+  display: inline-block;
+}
+.primary {
+  background: linear-gradient(135deg, #9b2f40 0%, #7b1f2e 60%, #5a1520 100%);
+  color: #fff;
+  box-shadow:
+    0 8px 32px rgba(123, 31, 46, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  position: relative;
+  overflow: hidden;
+}
+.primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(212, 175, 55, 0.35) 50%,
+    transparent 60%
+  );
+  transition: left 0.55s var(--ease-out);
+  pointer-events: none;
+}
+.primary:hover {
+  box-shadow: 0 12px 40px rgba(123, 31, 46, 0.58);
+  transform: translateY(-2px);
+  color: #fff;
+}
+.primary:hover::after {
+  left: 140%;
+}
+.outline {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(212, 175, 55, 0.75);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+.outline:hover {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: #d4af37;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(184, 137, 42, 0.35);
+}
+
+.trustRow {
+  display: flex;
+  gap: 0.65rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.8rem;
+  position: relative;
+  z-index: 2;
+}
+.trustPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  background: rgba(8, 2, 1, 0.42);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  border-radius: 50px;
+  padding: 0.36rem 1rem;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 248, 220, 0.92);
+}
+.trustPill svg {
+  color: #d4af37;
+  flex-shrink: 0;
+}
+
+.scrollHint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  animation: bounce 2s ease-in-out infinite;
+}
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(8px);
+  }
+}
+
+/* Mobile overrides */
+@media (max-width: 768px) {
+  /* Darker overlay so the non-H1 hero text keeps AA contrast on phones */
+  .hero::before {
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.5) 0%,
+      rgba(0, 0, 0, 0.42) 45%,
+      rgba(0, 0, 0, 0.62) 100%
+    );
+  }
+  .heroContent {
+    padding: 0 1.2rem;
+  }
+  :global(.hero-brand) {
+    font-size: clamp(1.9rem, 8vw, 2.6rem);
+    letter-spacing: 0.04em;
+  }
+  :global(.hero-h1) {
+    font-size: clamp(1.15rem, 4.5vw, 1.45rem);
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 2px 10px rgba(0, 0, 0, 0.6);
+  }
+  :global(.hero-h2) {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: rgba(255, 248, 220, 0.96);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 2px 8px rgba(0, 0, 0, 0.6);
+  }
+  :global(.hero-tag) {
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    gap: 0.6rem;
+    color: #ffb05a;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 2px 10px rgba(0, 0, 0, 0.7);
+  }
+  :global(.hero-btns) {
+    gap: 0.6rem;
+  }
+  .hbtn {
+    padding: 0.85rem 1.6rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+  }
+  .scrollHint {
+    display: none;
+  }
+}

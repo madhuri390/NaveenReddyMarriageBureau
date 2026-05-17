@@ -1,0 +1,78 @@
+.page { min-height: 100vh; background: var(--ivory); padding-bottom: 5rem; }
+
+.heroBar {
+  background: linear-gradient(135deg, #7B1F2E 0%, #9B2F40 60%, #B03448 100%);
+  padding: 2.5rem 1.5rem 2rem;
+  border-bottom: 3px solid rgba(212,175,55,0.4);
+}
+.heroGreeting {
+  font-family: var(--font-cinzel, Cinzel), serif; font-size: 1.5rem;
+  font-weight: 700; color: #FFF8EC; margin-bottom: 0.3rem;
+}
+.heroSub {
+  font-family: var(--font-eb, 'EB Garamond'), serif; font-size: 1rem;
+  color: rgba(255,248,220,0.8); font-style: italic;
+}
+
+.content { max-width: 680px; margin: 0 auto; padding: 1.5rem 1.5rem; }
+
+.completeCard {
+  background: #fff; border-radius: 16px; padding: 1.2rem 1.5rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid rgba(212,175,55,0.14);
+  margin-bottom: 1rem;
+}
+.completeTop { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; }
+.completeLbl {
+  font-family: var(--font-cinzel, Cinzel), serif; font-size: 0.68rem;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold);
+}
+.completePct { font-family: var(--font-cinzel, Cinzel), serif; font-size: 0.9rem; font-weight: 700; color: var(--crimson); }
+.completeBarBg { height: 7px; background: rgba(212,175,55,0.12); border-radius: 10px; overflow: hidden; margin-bottom: 0.6rem; }
+.completeBarFill { height: 100%; background: linear-gradient(90deg, #7B1F2E, #D4AF37); border-radius: 10px; transition: width 0.6s; }
+.completeTip { font-family: var(--font-eb, 'EB Garamond'), serif; font-size: 0.88rem; color: var(--muted); font-style: italic; }
+.completeTip a { color: var(--crimson); }
+
+.referralCard {
+  background: #fff; border-radius: 16px; padding: 1.2rem 1.5rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid rgba(212,175,55,0.14);
+  display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;
+}
+.referralIcon { font-size: 1.8rem; flex-shrink: 0; }
+.referralInfo { flex: 1; min-width: 0; }
+.referralTitle { font-family: var(--font-cinzel, Cinzel), serif; font-size: 0.8rem; font-weight: 700; color: var(--crimson); letter-spacing: 0.08em; }
+.referralSub { font-family: var(--font-eb, 'EB Garamond'), serif; font-size: 0.85rem; color: var(--muted); font-style: italic; }
+.referralCode { font-family: 'Courier New', monospace; font-size: 0.88rem; color: var(--text); background: rgba(212,175,55,0.08); border: 1px solid rgba(212,175,55,0.2); border-radius: 6px; padding: 0.2rem 0.5rem; display: inline-block; margin-top: 0.3rem; letter-spacing: 0.1em; }
+.copyBtn {
+  flex-shrink: 0; padding: 0.5rem 1rem; background: transparent;
+  border: 1.5px solid var(--crimson); border-radius: 50px;
+  font-family: var(--font-cinzel, Cinzel), serif; font-size: 0.6rem;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--crimson);
+  cursor: pointer; transition: all 0.2s; white-space: nowrap;
+}
+.copyBtn:hover { background: var(--crimson); color: #fff; }
+
+.quickLinks { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem; }
+.ql {
+  background: #fff; border: 1.5px solid rgba(212,175,55,0.18); border-radius: 14px;
+  padding: 1rem; display: flex; align-items: center; gap: 0.75rem;
+  text-decoration: none; transition: all 0.2s;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+.ql:hover { border-color: rgba(123,31,46,0.3); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(123,31,46,0.1); }
+.qlIcon { flex-shrink: 0; }
+.qlLbl { flex: 1; font-family: var(--font-josefin, Josefin Sans), sans-serif; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
+.qlArrow { color: var(--gold); font-size: 0.9rem; }
+
+.noteCard {
+  background: rgba(212,175,55,0.05); border: 1px solid rgba(212,175,55,0.18); border-radius: 14px;
+  padding: 1.2rem 1.5rem; display: flex; gap: 1rem; align-items: flex-start;
+}
+.noteIcon { font-size: 1.5rem; flex-shrink: 0; }
+.noteTitle { font-family: var(--font-cinzel, Cinzel), serif; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
+.noteSub { font-family: var(--font-eb, 'EB Garamond'), serif; font-size: 0.9rem; color: var(--muted); line-height: 1.6; font-style: italic; }
+.noteSub a { color: var(--crimson); }
+
+@media (max-width: 480px) {
+  .quickLinks { grid-template-columns: 1fr; }
+  .referralCard { flex-wrap: wrap; }
+}

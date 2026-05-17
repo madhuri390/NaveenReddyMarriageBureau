@@ -1,0 +1,48 @@
+.page { background: var(--ivory); min-height: 100vh; }
+.content { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+.branchGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 0.5rem; margin-bottom: 1.5rem; }
+.branchCard {
+  background: #fff; border: 1.5px solid rgba(212,175,55,0.18); border-radius: 18px;
+  padding: 1.5rem 1rem; text-align: center; cursor: pointer; transition: all 0.25s;
+  position: relative; overflow: hidden;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+}
+.branchCard::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--crimson), var(--gold)); transform: scaleX(0); transition: transform 0.3s; border-radius: 20px 20px 0 0; }
+.branchCard:hover::before, .selected::before { transform: scaleX(1) !important; }
+.branchCard:hover { transform: translateY(-5px); box-shadow: 0 14px 40px rgba(123,31,46,0.1); border-color: rgba(212,175,55,0.3); }
+.selected { border-color: var(--gold) !important; box-shadow: 0 14px 40px rgba(184,137,42,0.18) !important; }
+.branchIcon { font-size: 2rem; margin-bottom: 0.5rem; }
+.landmark { width: 100%; height: 92px; margin: -0.4rem 0 0.7rem; }
+.landmark svg { width: 100%; height: 100%; display: block; border-radius: 12px; }
+.branchCity { font-family: var(--font-cinzel, Cinzel), serif; font-size: 0.85rem; font-weight: 700; color: var(--crimson); margin-bottom: 0.2rem; }
+.branchState { font-family: var(--font-josefin, Josefin Sans), sans-serif; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.1rem; }
+.branchSub { font-family: var(--font-eb, 'EB Garamond'), serif; font-size: 0.78rem; color: var(--muted); font-style: italic; }
+
+.branchDetail {
+  background: #fff; border-radius: 20px; padding: 2rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.07); border: 1px solid rgba(212,175,55,0.18);
+  margin-bottom: 2rem; animation: fadeIn 0.25s;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.detailHeader { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(212,175,55,0.12); }
+.detailIcon { font-size: 2.2rem; }
+.detailCity { font-family: var(--font-cinzel, Cinzel), serif; font-size: 1.1rem; font-weight: 700; color: var(--crimson); }
+.detailType { font-family: var(--font-josefin, Josefin Sans), sans-serif; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.detailGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1.5rem; margin-bottom: 1rem; }
+.detailRow { border-bottom: 1px solid rgba(212,175,55,0.08); padding: 0.4rem 0; }
+.detailLbl { font-family: var(--font-cinzel, Cinzel), serif; font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.1rem; }
+.detailVal { font-family: var(--font-eb, 'EB Garamond'), serif; font-size: 0.9rem; color: var(--text); }
+.detailNote { font-family: var(--font-eb, 'EB Garamond'), serif; font-size: 0.88rem; color: var(--muted); font-style: italic; padding: 0.6rem 0.9rem; background: rgba(212,175,55,0.05); border-radius: 8px; margin-bottom: 1rem; }
+.mapsBtn { display: inline-block; width: auto; padding: 0.6rem 1.5rem; text-decoration: none; }
+
+.apptWrap { background: #fff; border-radius: 20px; padding: 2.5rem 2rem; box-shadow: 0 6px 28px rgba(0,0,0,0.06); border: 1px solid rgba(212,175,55,0.14); }
+.apptForm { margin-top: 1.5rem; }
+
+@media (max-width: 768px) {
+  .branchGrid { grid-template-columns: repeat(2, 1fr); }
+  .detailGrid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .branchGrid { grid-template-columns: 1fr 1fr; }
+}

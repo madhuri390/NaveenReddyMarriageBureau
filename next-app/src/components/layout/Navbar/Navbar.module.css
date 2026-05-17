@@ -1,0 +1,133 @@
+/* ── Desktop Navbar ── */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  background: rgba(255,255,255,0.97); backdrop-filter: blur(16px) saturate(1.5);
+  border-bottom: 1px solid var(--border-light);
+  height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem; box-shadow: 0 2px 20px rgba(123,31,46,0.06);
+}
+.navbar::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(123,31,46,0.25), transparent);
+}
+.navLeft {
+  display: flex; align-items: center; gap: 0.9rem; cursor: pointer; text-decoration: none;
+}
+.logo { object-fit: contain; flex-shrink: 0; }
+.brandText { display: flex; flex-direction: column; }
+.brandMain {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.22rem; font-weight: 600;
+  color: var(--crimson); letter-spacing: 0.02em; line-height: 1.18;
+}
+.brandSub {
+  font-family: 'Josefin Sans', sans-serif; font-size: 0.65rem; font-weight: 300;
+  letter-spacing: 0.18em; color: var(--gold2); margin-top: 0.12rem; text-transform: uppercase;
+}
+.navLinks { display: flex; align-items: center; gap: 0.1rem; }
+.navLink {
+  background: none; border: none; cursor: pointer; font-family: 'Cinzel', serif;
+  font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); padding: 0.5rem 0.9rem; transition: color 0.22s;
+  position: relative; text-decoration: none; display: block;
+}
+.navLink::after {
+  content: ''; position: absolute; bottom: 0; left: 50%; right: 50%;
+  height: 1.5px; background: var(--gold2); transition: all 0.28s;
+}
+.navLink:hover, .navLink.active { color: var(--crimson); }
+.navLink:hover::after, .navLink.active::after { left: 0.9rem; right: 0.9rem; }
+
+.navRight { display: flex; align-items: center; gap: 0.7rem; }
+
+.acctBadge {
+  display: flex; align-items: center; gap: 0.5rem;
+  background: linear-gradient(135deg, rgba(253,246,216,0.9), rgba(253,248,240,0.9));
+  border: 1px solid rgba(184,137,42,0.28); border-radius: 50px; padding: 0.32rem 1rem;
+}
+.acctName {
+  font-family: 'Cinzel', serif; font-size: 0.6rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--crimson); line-height: 1;
+}
+.acctTier {
+  font-family: 'EB Garamond', serif; font-size: 0.7rem; font-style: italic;
+  color: var(--gold); line-height: 1;
+}
+
+.btnNavIn {
+  background: transparent; border: 1.5px solid rgba(123,31,46,0.3); border-radius: 50px;
+  padding: 0.48rem 1.5rem; cursor: pointer; font-family: 'Cinzel', serif;
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--crimson); transition: all 0.25s; text-decoration: none; display: inline-block;
+}
+.btnNavIn:hover { border-color: var(--crimson); background: rgba(123,31,46,0.06); color: var(--crimson); }
+
+.btnNavUp {
+  background: linear-gradient(135deg,#9B2F40,#7B1F2E); border: none; border-radius: 50px;
+  padding: 0.5rem 1.6rem; cursor: pointer; font-family: 'Cinzel', serif;
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  color: #fff; box-shadow: 0 4px 18px rgba(123,31,46,0.28); transition: all 0.25s;
+  text-decoration: none; display: inline-block; position: relative; overflow: hidden;
+}
+.btnNavUp::after {
+  content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+  background: linear-gradient(105deg, transparent 40%, rgba(212,175,55,0.35) 50%, transparent 60%);
+  transition: left 0.55s var(--ease-out); pointer-events: none;
+}
+.btnNavUp, .btnNavUp:hover { color: #fff; }
+.btnNavUp:hover { box-shadow: 0 7px 26px rgba(123,31,46,0.42); transform: translateY(-1px); }
+.btnNavUp:hover::after { left: 140%; }
+
+/* ── Mobile Navbar ── */
+.navbarMobile {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  background: #fffcf8; height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 1rem;
+  box-shadow: 0 2px 16px rgba(123,31,46,0.08);
+  border-bottom: 1px solid var(--border-light);
+}
+.brandMainSm {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.08rem; font-weight: 600;
+  color: var(--crimson); line-height: 1.15;
+}
+.brandSubSm {
+  font-family: 'Josefin Sans', sans-serif; font-size: 0.62rem; font-weight: 300;
+  letter-spacing: 0.14em; color: var(--gold2); text-transform: uppercase;
+}
+
+.hamburger {
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: 5px; background: none; border: none; cursor: pointer;
+  width: 40px; height: 40px; padding: 4px; border-radius: 8px; transition: background 0.2s;
+}
+.hamburger:hover { background: rgba(184,137,42,0.08); }
+.hamburger span { display: block; width: 22px; height: 2px; background: var(--crimson); border-radius: 2px; transition: all 0.3s; }
+.hamburgerOpen span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburgerOpen span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburgerOpen span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.mobOverlay {
+  display: block; position: fixed; inset: 0; z-index: 497;
+  background: rgba(0,0,0,0.38); backdrop-filter: blur(2px);
+}
+.mobPanel {
+  position: fixed; top: 56px; left: 0; right: 0; z-index: 498;
+  background: rgba(255,252,248,0.99); border-bottom: 2px solid rgba(184,137,42,0.18);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.14); padding: 1rem 1.6rem 1.6rem;
+  transform: translateY(-110%); opacity: 0;
+  transition: transform 0.32s cubic-bezier(0.4,0,0.2,1), opacity 0.28s;
+  pointer-events: none;
+}
+.mobPanelOpen { transform: translateY(0); opacity: 1; pointer-events: all; }
+.mobLinks { display: flex; flex-direction: column; }
+.mobLink {
+  background: none; border: none; cursor: pointer; font-family: 'Cinzel', serif;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted); padding: 0.85rem 0; text-align: left;
+  border-bottom: 1px solid rgba(184,137,42,0.1); transition: color 0.2s, padding-left 0.2s;
+}
+.mobLink:last-child { border-bottom: none; }
+.mobLink:hover, .mobLinkActive { color: var(--crimson); padding-left: 0.4rem; }
+.mobBtns { display: flex; gap: 0.8rem; margin-top: 1rem; }
+.mobBtns .btnNavIn, .mobBtns .btnNavUp { flex: 1; text-align: center; padding: 0.65rem 1rem; font-size: 0.58rem; }

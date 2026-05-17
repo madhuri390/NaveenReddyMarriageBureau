@@ -1,60 +1,161 @@
-@import "tailwindcss";
+/* ════════════════════════════════════════════════════════════════
+   CSS CUSTOM PROPERTIES — Crimson, Gold, Ivory luxury color system
+   ════════════════════════════════════════════════════════════════ */
 
 :root {
-  --font-heading: var(--font-cormorant), 'Cormorant Garamond', serif;
-  --font-body: var(--font-eb-garamond), 'EB Garamond', serif;
-  --font-label: var(--font-cinzel), 'Cinzel', serif;
-  --font-ui: var(--font-josefin), 'Josefin Sans', sans-serif;
+  --primary: #7b1f2e;
+  --primary-hover: #9b2f40;
+  --primary-light: #fff0f2;
+  --crimson: #7b1f2e;
+  --crimson2: #9b2f40;
+  --primary2: #9b2f40;
 
-  --primary: #7B1F2E;
-  --primary-hover: #9B2F40;
-  --primary-light: #FFF0F2;
-  --crimson: #7B1F2E;
-  --crimson2: #9B2F40;
-  --primary2: #9B2F40;
+  --gold: #b8892a;
+  --gold-bright: #d4af37;
+  --gold-metal: linear-gradient(
+    135deg,
+    #c9a84c 0%,
+    #e8c96a 28%,
+    #b8892a 55%,
+    #d4af37 80%,
+    #9a6c1a 100%
+  );
+  --gold-bg: #fdf3e0;
+  --gold2: #8b5e3c;
+  --gold3: #e8c4a0;
+  --gold4: #fff8ec;
 
-  --gold: #B8892A;
-  --gold-bright: #D4AF37;
-  --gold-bg: #FDF3E0;
-  --gold2: #8B5E3C;
-  --gold3: #E8C4A0;
-  --gold4: #FFF8EC;
-  --gold-metal: linear-gradient(135deg,#C9A84C 0%,#E8C96A 28%,#B8892A 55%,#D4AF37 80%,#9A6C1A 100%);
+  --bg: #fffbf5;
+  --bg-warm: #fdf8ef;
+  --bg-champagne: #faf0e6;
+  --bg-blush: #fff8f5;
+  --offwhite: #fffbf5;
+  --cream: #fdf8ef;
+  --white: #ffffff;
 
-  --bg: #FFFBF5;
-  --bg-warm: #FDF8EF;
-  --bg-champagne: #FAF0E6;
-  --bg-blush: #FFF8F5;
-  --cream: #FDF8EF;
-  --offwhite: #FFFBF5;
-  --white: #FFFFFF;
+  --text: #1a0a08;
+  --text-body: #3d1c0e;
+  --text-sub: #5c2e1a;
+  --text-muted: #7a4030;
+  --muted: #7a4030;
+  --text2: #3d1c0e;
 
-  --text: #1A0A08;
-  --text-body: #3D1C0E;
-  --text-sub: #5C2E1A;
-  --text-muted: #7A4030;
-  --muted: #7A4030;
-  --text2: #3D1C0E;
+  --border: #e8c98a;
+  --border-light: #f5e4cc;
 
-  --border: #E8C98A;
-  --border-light: #F5E4CC;
-
-  --sh-soft: 0 2px 16px rgba(123,31,46,0.07);
-  --sh-card: 0 4px 28px rgba(123,31,46,0.10);
-  --sh-hover: 0 12px 44px rgba(123,31,46,0.18);
-  --sh-gold: 0 8px 32px rgba(184,137,42,0.22);
-  --sh-cta: 0 6px 24px rgba(123,31,46,0.30);
+  --sh-soft: 0 2px 16px rgba(123, 31, 46, 0.07);
+  --sh-card: 0 4px 28px rgba(123, 31, 46, 0.1);
+  --sh-hover: 0 12px 44px rgba(123, 31, 46, 0.18);
+  --sh-gold: 0 8px 32px rgba(184, 137, 42, 0.22);
+  --sh-cta: 0 6px 24px rgba(123, 31, 46, 0.3);
 
   --nav-h: 72px;
   --bottom-nav-h: 60px;
 
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 150ms;
   --dur-mid: 280ms;
   --dur-slow: 500ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-*, *::before, *::after {
+/* ════════════════════════════════════════════════════════════════
+   ANIMATION KEYFRAMES
+   ════════════════════════════════════════════════════════════════ */
+
+@keyframes navSlideDown {
+  from {
+    transform: translateY(-64px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes heroFadeUp {
+  from {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes shimmerSweep {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 140%;
+  }
+}
+@keyframes scrollRevealIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes sfPulseWa {
+  0%,
+  100% {
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+  }
+  50% {
+    box-shadow:
+      0 0 0 6px rgba(37, 211, 102, 0.18),
+      0 4px 26px rgba(37, 211, 102, 0.72);
+  }
+}
+@keyframes sfPulseIg {
+  0%,
+  100% {
+    box-shadow: 0 4px 20px rgba(193, 53, 132, 0.5);
+  }
+  50% {
+    box-shadow:
+      0 0 0 6px rgba(193, 53, 132, 0.18),
+      0 4px 26px rgba(193, 53, 132, 0.72);
+  }
+}
+@keyframes twBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes fanSelectPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+@keyframes fanArrivedGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(212, 175, 55, 0);
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   GLOBAL RESETS & TYPOGRAPHY
+   ════════════════════════════════════════════════════════════════ */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -63,39 +164,899 @@
 html {
   scroll-behavior: smooth;
   background: var(--bg);
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
 }
 
 body {
-  font-family: var(--font-body);
-  font-size: 18px;
-  line-height: 1.8;
+  font-family: "EB Garamond", serif;
+  font-size: 19px;
+  line-height: 1.82;
   background: var(--bg);
   color: var(--text-body);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-/* ── Page enter animation ─────────────────────────── */
-@keyframes pageEnter {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Cormorant Garamond", serif;
+  color: var(--text);
+  line-height: 1.2;
+  margin-top: 0;
+}
+h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
 }
 
-main {
-  animation: pageEnter 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+p {
+  margin-bottom: 1rem;
 }
 
-/* Instant on back/forward swipe so it doesn't look doubled */
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color var(--dur-mid) ease;
+}
+a:hover {
+  color: var(--primary-hover);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  transition: all var(--dur-mid) ease;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(184, 137, 42, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(184, 137, 42, 0.5);
+}
+* {
+  scrollbar-color: rgba(184, 137, 42, 0.3) transparent;
+  scrollbar-width: thin;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
 }
 
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(184,137,42,0.3); border-radius: 2px; }
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity var(--dur-slow) ease,
+    transform var(--dur-slow) ease;
+}
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+::selection {
+  background: var(--primary);
+  color: white;
+}
+::-moz-selection {
+  background: var(--primary);
+  color: white;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   APP-LEVEL SHARED STYLES
+   ════════════════════════════════════════════════════════════════ */
+
+/* Font CSS variables from next/font are injected via className on <html> */
+
+/* Doodle watermark utility */
+.doodle-bg {
+  position: relative;
+}
+.doodle-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url("/assets/Doodle.webp");
+  background-size: 520px auto;
+  background-repeat: repeat;
+  background-position: center top;
+  opacity: 0.04;
+  pointer-events: none;
+}
+.doodle-bg > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Page enter animations */
+.navbar-first-load {
+  animation: navSlideDown 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-first-load .hero-tag {
+  animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+.hero-first-load .hero-brand {
+  animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+.hero-first-load .hero-h1 {
+  animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+.hero-first-load .hero-h2 {
+  animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+}
+.hero-first-load .hero-btns {
+  animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.62s both;
+}
+.hero-first-load .hero-trust {
+  animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.74s both;
+}
+
+/* Shared section header */
+.sec-hd {
+  text-align: center;
+  padding: 4rem 2rem 2.5rem;
+  position: relative;
+  z-index: 1;
+}
+.sec-tag {
+  font-family: "Cinzel", serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-bottom: 0.6rem;
+}
+.sec-tag::before,
+.sec-tag::after {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--crimson);
+}
+.sec-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2.2rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--primary);
+}
+.sec-sub {
+  font-family: "EB Garamond", serif;
+  font-size: 1.05rem;
+  color: var(--muted);
+  margin-top: 0.4rem;
+}
+
+/* Form fields */
+.ff {
+  margin-bottom: 1.2rem;
+}
+.ff label {
+  display: block;
+  font-family: "Cinzel", serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-sub);
+  margin-bottom: 0.42rem;
+  font-weight: 600;
+}
+.ff input,
+.ff select,
+.ff textarea {
+  width: 100%;
+  background: rgba(253, 246, 228, 0.55);
+  border: 1.5px solid rgba(212, 175, 55, 0.28);
+  border-radius: 10px;
+  outline: none;
+  padding: 0.68rem 0.9rem;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.05rem;
+  color: var(--text);
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    background 0.25s;
+}
+.ff input::placeholder {
+  color: rgba(107, 83, 64, 0.32);
+  font-style: italic;
+}
+.ff input:focus,
+.ff select:focus,
+.ff textarea:focus {
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 3px rgba(123, 31, 46, 0.1);
+  background: #fff;
+}
+.ff select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0l6 8 6-8z' fill='%237B1F2E'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 10px 7px;
+  padding-right: 2rem;
+  background-color: rgba(253, 246, 228, 0.55);
+}
+.ff select:focus {
+  background-color: #fff;
+}
+.ff select option {
+  background: #fff;
+}
+.ff textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Ornamental divider */
+.orn-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: center;
+  margin: 0 auto 1rem;
+}
+.orn-divider::before,
+.orn-divider::after {
+  content: "";
+  flex: 1;
+  max-width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.orn-divider span {
+  color: var(--gold);
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  font-family: "Josefin Sans", sans-serif;
+  text-transform: uppercase;
+}
+
+/* Signup hero banner (shared by multiple pages) */
+.signup-hero {
+  height: clamp(160px, 24vh, 240px);
+  margin-top: var(--nav-h);
+  background-image: url("/assets/Temple.webp");
+  background-size: cover;
+  background-position: center 40%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.signup-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(12, 4, 2, 0.38) 0%,
+      rgba(12, 4, 2, 0.52) 50%,
+      rgba(12, 4, 2, 0.62) 100%
+    ),
+    linear-gradient(
+      to right,
+      rgba(12, 4, 2, 0.25) 0%,
+      transparent 30%,
+      transparent 70%,
+      rgba(12, 4, 2, 0.25) 100%
+    );
+}
+.sh-text {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 1rem;
+}
+.sh-title {
+  font-family: "Cinzel", serif;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.08em;
+  text-shadow: 0 2px 20px rgba(123, 31, 46, 0.4);
+}
+.sh-bc {
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 248, 220, 0.75);
+  margin-top: 0.3rem;
+}
+
+/* Buttons */
+.btn-prim {
+  width: 100%;
+  padding: 0.75rem;
+  background: linear-gradient(135deg, #9b2f40 0%, #7b1f2e 60%, #5a1520 100%);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-family: "Cinzel", serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #fff;
+  box-shadow:
+    0 6px 28px rgba(123, 31, 46, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: all 0.28s;
+  position: relative;
+  overflow: hidden;
+  margin-top: 0.2rem;
+}
+.btn-prim::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(212, 175, 55, 0.35) 50%,
+    transparent 60%
+  );
+  transition: left 0.55s var(--ease-out);
+  pointer-events: none;
+}
+.btn-prim:hover {
+  box-shadow: 0 10px 38px rgba(123, 31, 46, 0.5);
+  transform: translateY(-1px);
+}
+.btn-prim:hover::after {
+  left: 140%;
+}
+
+.btn-sec {
+  width: 100%;
+  padding: 0.65rem;
+  background: transparent;
+  border: 1.5px solid var(--border);
+  border-radius: 50px;
+  cursor: pointer;
+  font-family: "Cinzel", serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--primary);
+  transition: all 0.28s;
+  margin-top: 0.4rem;
+}
+.btn-sec:hover {
+  background: var(--primary-light);
+  border-color: var(--primary);
+}
+.btn-sec:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-prim:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.btn-step {
+  padding: 0.65rem 1.6rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-family: var(--font-cinzel, "Cinzel"), serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: all 0.22s;
+  border: 1.5px solid;
+  min-width: 120px;
+}
+.btn-step.next {
+  background: linear-gradient(135deg, #9b2f40, #7b1f2e);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 18px rgba(123, 31, 46, 0.3);
+}
+.btn-step.next:hover:not(:disabled) {
+  box-shadow: 0 8px 28px rgba(123, 31, 46, 0.45);
+  transform: translateY(-1px);
+}
+.btn-step.back {
+  background: transparent;
+  color: var(--primary);
+  border-color: var(--border);
+}
+.btn-step.back:hover:not(:disabled) {
+  background: var(--primary-light);
+  border-color: var(--primary);
+}
+.btn-step:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Toast */
+.toast-bar {
+  position: fixed;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: rgba(255, 252, 248, 0.98);
+  border: 1px solid rgba(184, 137, 42, 0.22);
+  border-left: 3px solid var(--gold2);
+  border-radius: 50px;
+  padding: 0.82rem 2rem;
+  font-family: "EB Garamond", serif;
+  font-size: 0.92rem;
+  color: var(--text);
+  z-index: 9999;
+  opacity: 0;
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+  pointer-events: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  white-space: nowrap;
+}
+.toast-bar.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Form sec */
+.form-sec {
+  background: #fff;
+  border: none;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  padding: 0;
+  box-shadow:
+    0 6px 30px rgba(0, 0, 0, 0.07),
+    0 1px 4px rgba(123, 31, 46, 0.06);
+}
+.form-sec-title {
+  background: linear-gradient(135deg, #7b1f2e 0%, #9b2f40 60%, #b03448 100%);
+  color: #fff8ec !important;
+  font-family: "Cinzel", serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.9rem 1.6rem;
+  border-bottom: none;
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  border-radius: 0;
+  border-left: 4px solid rgba(212, 175, 55, 0.7);
+}
+.form-sec-title span {
+  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.form-sec > .g2,
+.form-sec > .g3,
+.form-sec > .g1 {
+  padding: 1.5rem 1.6rem 0;
+}
+.form-sec > .g2:last-child,
+.form-sec > .g3:last-child,
+.form-sec > .g1:last-child {
+  padding-bottom: 1.6rem;
+}
+.form-sec > .ff {
+  padding: 1.2rem 1.6rem;
+}
+.form-sec > .ff:last-child {
+  padding-bottom: 1.6rem;
+}
+
+/* Grid utilities */
+.g2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 2rem;
+}
+.g3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem 1.5rem;
+}
+.g1 {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   SPINNING GOLD BORDERS + "HOW WE WORK" SECTION
+   Global on purpose: @property / @keyframes that only mutate a custom
+   property do not reliably register inside CSS modules under
+   Turbopack, leaving the conic-gradient frozen (a thick static gold
+   arc instead of a thin rotating sweep). index.html defines these
+   globally too — ported verbatim, with its effective !important
+   font-size overrides folded in.
+   ════════════════════════════════════════════════════════════════ */
+
+/* Hero CTA spinning gold border (index.html .hero-cta-wrap) */
+@property --cta-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes ctaBorderSpin {
+  to {
+    --cta-angle: 360deg;
+  }
+}
+
+.hero-cta-wrap {
+  display: inline-block;
+  border-radius: 50px;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--cta-angle, 0deg),
+    transparent 55%,
+    #c9a84c 65%,
+    #f0d060 72%,
+    #d4af37 78%,
+    #c9a84c 84%,
+    transparent 93%
+  );
+  animation: ctaBorderSpin 2.8s linear infinite;
+  box-shadow: 0 0 24px rgba(212, 175, 55, 0.3);
+}
+.hero-cta {
+  font-family: "Cinzel", serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  border: none;
+  color: #fff;
+  background: #7b1f2e;
+
+  border-radius: 50px;
+  padding: 1rem 2.8rem;
+  cursor: pointer;
+  transition: all 0.28s var(--ease-out);
+  text-decoration: none;
+  display: inline-block;
+}
+/* How We Work — process section (index.html .process-*) */
+@property --proc-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes procBorderSpin {
+  to {
+    --proc-angle: 360deg;
+  }
+}
+.process-section {
+  background: var(--bg-champagne);
+  display: flex;
+  flex-direction: column;
+  padding: 3rem 0 4rem;
+}
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+.process-outer {
+  border-radius: 20px;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--proc-angle, 0deg),
+    rgba(212, 175, 55, 0.08) 0%,
+    rgba(212, 175, 55, 0.08) 60%,
+    rgba(212, 175, 55, 0.55) 72%,
+    #d4af37 80%,
+    rgba(212, 175, 55, 0.55) 88%,
+    rgba(212, 175, 55, 0.08) 100%
+  );
+  animation: procBorderSpin 5s linear infinite;
+  transition: box-shadow 0.28s;
+}
+.process-outer:hover {
+  box-shadow: 0 8px 32px rgba(184, 137, 42, 0.2);
+}
+.process-card {
+  background: var(--white);
+  border-radius: 18px;
+  padding: 1.8rem 1.4rem;
+  border-top: 3px solid var(--gold);
+  box-shadow: var(--sh-soft);
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.28s var(--ease-out),
+    box-shadow 0.28s;
+  height: 100%;
+}
+.process-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sh-card);
+}
+.process-num {
+  font-family: "Cinzel", serif;
+  font-size: 3.8rem;
+  font-weight: 700;
+  color: rgba(184, 137, 42, 0.18);
+  line-height: 1;
+  position: absolute;
+  top: 0.6rem;
+  right: 1rem;
+}
+.process-icon {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(
+    135deg,
+    rgba(123, 31, 46, 0.1) 0%,
+    rgba(184, 137, 42, 0.06) 100%
+  );
+  border-radius: 50%;
+  border: 1px solid rgba(184, 137, 42, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+.process-icon svg {
+  color: var(--primary);
+}
+.process-title {
+  font-family: "Cinzel", serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+.process-text {
+  font-family: "EB Garamond", serif;
+  font-size: 1.05rem;
+  color: var(--text-body);
+  line-height: 1.72;
+}
+@media (max-width: 768px) {
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Begin Your Story — CTA band (index.html .cta-band-*). Global for the
+   same @property/@keyframes-in-module reason as above. Ported verbatim. */
+.cta-band {
+  background: linear-gradient(135deg, #7b1f2e 0%, #5a1520 100%);
+  padding: 5rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 70% 80% at 50% 50%,
+    rgba(212, 175, 55, 0.12) 0%,
+    transparent 70%
+  );
+}
+.cta-band-tag {
+  font-family: "Cinzel", serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(212, 175, 55, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.cta-band-tag::before,
+.cta-band-tag::after {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: rgba(212, 175, 55, 0.6);
+}
+.cta-band-h {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 300;
+  font-style: italic;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+.cta-band-sub {
+  font-family: "EB Garamond", serif;
+  font-size: 1.1rem;
+  color: rgba(255, 248, 220, 0.82);
+  margin-bottom: 2.2rem;
+  line-height: 1.6;
+}
+@property --cta2-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes ctaBorderSpin2 {
+  to {
+    --cta2-angle: 360deg;
+  }
+}
+.cta-band-btn-wrap {
+  display: inline-block;
+  border-radius: 50px;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--cta2-angle, 0deg),
+    transparent 55%,
+    #c9a84c 65%,
+    #f0d060 72%,
+    #d4af37 78%,
+    #c9a84c 84%,
+    transparent 93%
+  );
+  animation: ctaBorderSpin2 2.8s linear infinite;
+  box-shadow: 0 0 24px rgba(212, 175, 55, 0.3);
+}
+.cta-band-btn {
+  font-family: "Cinzel", serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  background: #fff;
+  color: #7b1f2e;
+  border: none;
+  border-radius: 50px;
+  padding: 1rem 2.8rem;
+  cursor: pointer;
+  transition: all 0.28s var(--ease-out);
+  text-decoration: none;
+  display: inline-block;
+}
+
+@media (max-width: 768px) {
+  .toast-bar {
+    bottom: 1.2rem;
+    left: 1rem;
+    right: 1rem;
+    transform: translateY(16px);
+    text-align: center;
+    white-space: normal;
+    border-radius: 16px;
+  }
+  .toast-bar.show {
+    transform: translateY(0);
+  }
+  .sec-hd {
+    padding: 2.5rem 1rem 1.5rem;
+  }
+  .sec-title {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+  }
+  .sec-sub {
+    font-size: 0.95rem;
+  }
+  .signup-hero {
+    height: 153px;
+    margin-top: 56px;
+    background-position: center 38%;
+  }
+  .signup-hero::before {
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(12, 4, 2, 0.45) 0%,
+        rgba(12, 4, 2, 0.55) 50%,
+        rgba(12, 4, 2, 0.66) 100%
+      ),
+      linear-gradient(
+        to right,
+        rgba(12, 4, 2, 0.28) 0%,
+        transparent 30%,
+        transparent 70%,
+        rgba(12, 4, 2, 0.28) 100%
+      );
+  }
+  .ff label {
+    font-size: 0.82rem !important;
+    letter-spacing: 0.1em;
+  }
+  .ff input,
+  .ff select,
+  .ff textarea {
+    font-size: 1.05rem !important;
+    min-height: 44px;
+    padding: 0.55rem 0.3rem;
+  }
+  .g2,
+  .g3 {
+    grid-template-columns: 1fr !important;
+  }
+}

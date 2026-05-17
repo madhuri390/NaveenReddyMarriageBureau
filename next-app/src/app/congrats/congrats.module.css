@@ -1,0 +1,35 @@
+.page {
+  min-height: 100vh; background: var(--ivory);
+  display: flex; align-items: center; justify-content: center;
+  padding: 2rem; position: relative; overflow: hidden;
+}
+
+.confettiWrap { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confettiPiece {
+  position: absolute; top: -10px; border-radius: 3px;
+  animation: confettiFall linear infinite;
+}
+@keyframes confettiFall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+.card {
+  position: relative; z-index: 1;
+  background: #fff; border-radius: 24px;
+  padding: 3rem 2.5rem; width: 100%; max-width: 480px; text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.12); border: 1px solid rgba(212,175,55,0.2);
+}
+
+.icon { font-size: 3rem; margin-bottom: 1rem; }
+.title { font-family: var(--font-cinzel, Cinzel), serif; font-size: 1.6rem; font-weight: 700; color: var(--crimson); margin: 0 0 0.8rem; }
+.sub { font-family: var(--font-eb, 'EB Garamond'), serif; font-size: 1rem; color: var(--muted); line-height: 1.7; margin: 0 0 2rem; font-style: italic; }
+
+.steps { display: flex; align-items: center; justify-content: center; gap: 0; margin-bottom: 2rem; }
+.step { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; flex: 1; position: relative; }
+.step::after { content: ''; position: absolute; top: 18px; left: calc(50% + 18px); right: calc(-50% + 18px); height: 2px; background: rgba(212,175,55,0.2); }
+.step:last-child::after { display: none; }
+.stepNum { width: 36px; height: 36px; border-radius: 50%; border: 2px solid rgba(212,175,55,0.3); display: flex; align-items: center; justify-content: center; font-family: var(--font-cinzel, Cinzel), serif; font-size: 0.75rem; color: rgba(107,83,64,0.5); background: var(--ivory); position: relative; z-index: 1; }
+.stepDone .stepNum { background: linear-gradient(135deg, #B8892A, #D4AF37); border-color: var(--gold); color: #fff; }
+.stepLbl { font-family: var(--font-josefin, Josefin Sans), sans-serif; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.stepDone .stepLbl { color: var(--gold); }

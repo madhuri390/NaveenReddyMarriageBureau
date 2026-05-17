@@ -1,0 +1,59 @@
+.page { background: var(--bg); min-height: 100vh; }
+
+/* Membership cards — mirrors index.html .mem-cards / .shine-wrap (rotating border) */
+@keyframes shine-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.memCards {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  max-width: 900px; margin: 0 auto; padding: 0 2rem 5rem;
+  position: relative; z-index: 1;
+}
+.shineWrap {
+  position: relative; border-radius: 22px; padding: 2px; overflow: hidden;
+}
+.shineWrap::before {
+  content: ''; position: absolute; width: 220%; height: 220%; top: -60%; left: -60%;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(200,112,144,0.75) 50deg, rgba(255,210,220,1) 90deg, rgba(200,112,144,0.75) 130deg, transparent 180deg 360deg);
+  animation: shine-rotate 5s linear infinite; pointer-events: none;
+}
+.featured { transform: scale(1.06); }
+.featured::before {
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(174,134,0,0.85) 50deg, rgba(255,230,80,1) 90deg, rgba(174,134,0,0.85) 130deg, transparent 180deg 360deg);
+  animation-duration: 3.5s;
+}
+.memCard {
+  background: #fffcf8; border: none; border-radius: 20px; padding: 2.5rem 2rem;
+  text-align: center; position: relative; z-index: 1; transition: transform 0.3s;
+}
+.memCard:hover { transform: translateY(-3px); }
+.featured .memCard {
+  background: #fffdf4; border: 2px solid var(--primary);
+  box-shadow: var(--sh-card), 0 0 0 1px rgba(123,31,46,0.2);
+}
+.memIcon { font-size: 2rem; margin-bottom: 1rem; }
+.memTier {
+  font-family: 'Cinzel', serif; font-size: 1.05rem; font-weight: 700;
+  letter-spacing: 0.1em; color: var(--crimson); margin-bottom: 0.5rem;
+}
+.featured .memTier { color: #9a7200; }
+.memPrice {
+  font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 600;
+  color: var(--text); margin-bottom: 0.2rem;
+}
+.memPeriod {
+  font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.14em;
+  color: var(--muted); margin-bottom: 1.4rem;
+}
+.memFeats {
+  font-family: 'EB Garamond', serif; font-size: 0.95rem; color: var(--muted);
+  line-height: 2.1; margin-bottom: 1.5rem; border-top: 1px solid var(--border);
+  padding-top: 1.2rem; text-align: left;
+}
+.memCheck { color: var(--primary); font-weight: 700; margin-right: 0.3em; }
+
+@media (max-width: 768px) {
+  .memCards { grid-template-columns: 1fr; }
+  .featured { transform: scale(1.02); }
+  .memCard { padding: 1.8rem 1.2rem; }
+  .memFeats { font-size: 0.85rem; }
+}

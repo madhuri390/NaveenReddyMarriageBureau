@@ -1,0 +1,39 @@
+.page { background: var(--ivory); min-height: 100vh; }
+.content { max-width: 1000px; margin: 0 auto; padding: 3rem 1.5rem; }
+
+/* About — mirrors index.html .about-wrap / .about-text / .about-ornament */
+.intro { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-bottom: 3rem; }
+.introText { }
+.atTitle { font-family: 'Cinzel', serif; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+.atH { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; font-style: italic; color: var(--crimson); margin-bottom: 1rem; line-height: 1.3; }
+.para { font-family: 'EB Garamond', serif; font-size: 1.05rem; color: var(--muted); line-height: 1.9; margin-bottom: 0.8rem; }
+
+.aboutOrnament { display: flex; align-items: center; justify-content: center; }
+.ornCircle {
+  width: 220px; height: 220px; border: 1px solid rgba(184,137,42,0.2);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative;
+}
+.ornCircle::before {
+  content: ''; position: absolute; inset: 10px;
+  border: 1px dashed rgba(184,137,42,0.15); border-radius: 50%;
+}
+.ornImg { width: 150px; height: 150px; object-fit: contain; border-radius: 50%; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 3rem; }
+.statCard { background: #fff; border-radius: 16px; padding: 1.5rem 1rem; text-align: center; box-shadow: 0 4px 18px rgba(0,0,0,0.06); border: 1px solid rgba(212,175,55,0.14); }
+.statNum { font-family: var(--font-cinzel, Cinzel), serif; font-size: 1.8rem; font-weight: 700; color: var(--crimson); margin-bottom: 0.3rem; }
+.statLbl { font-family: var(--font-josefin, Josefin Sans), sans-serif; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+.values { margin-bottom: 2rem; }
+.valueGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; margin-top: 1.5rem; }
+.valueCard { background: #fff; border-radius: 16px; padding: 1.5rem; box-shadow: 0 4px 18px rgba(0,0,0,0.06); border: 1px solid rgba(212,175,55,0.14); }
+.valueIcon { font-size: 1.8rem; margin-bottom: 0.6rem; }
+.valueTitle { font-family: var(--font-cinzel, Cinzel), serif; font-size: 0.85rem; font-weight: 700; color: var(--crimson); margin-bottom: 0.4rem; letter-spacing: 0.06em; }
+.valueTxt { font-family: var(--font-eb, 'EB Garamond'), serif; font-size: 0.95rem; color: var(--muted); line-height: 1.6; font-style: italic; }
+
+@media (max-width: 768px) {
+  .intro { grid-template-columns: 1fr; }
+  .aboutOrnament { display: none; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .valueGrid { grid-template-columns: 1fr; }
+}

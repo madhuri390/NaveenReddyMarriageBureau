@@ -1,0 +1,54 @@
+.tiers {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem;
+}
+
+.tierCard {
+  background: #fff; border: 1.5px solid rgba(212,175,55,0.2); border-radius: 14px;
+  padding: 1.2rem 0.8rem; cursor: pointer; transition: all 0.2s; text-align: center;
+  position: relative; overflow: hidden;
+}
+.tierCard:hover { border-color: rgba(184,137,42,0.5); transform: translateY(-2px); }
+.tierSel {
+  background: linear-gradient(135deg, rgba(123,31,46,0.06), rgba(184,137,42,0.06));
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 3px rgba(123,31,46,0.1);
+}
+.tierFeatured { border-color: rgba(184,137,42,0.5); }
+
+.tierBadge {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(90deg, #7B1F2E, #B8892A);
+  color: #fff; font-family: var(--font-josefin), sans-serif;
+  font-size: 0.55rem; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.18rem 0.65rem; border-radius: 0 0 8px 8px;
+}
+
+.tierName {
+  font-family: var(--font-cinzel), serif; font-size: 0.9rem;
+  font-weight: 700; color: var(--crimson); margin: 0.9rem 0 0.3rem;
+}
+.tierPrice {
+  font-family: var(--font-eb), serif; font-size: 1.1rem;
+  font-weight: 700; color: var(--text); margin-bottom: 0.3rem;
+}
+.tierDesc {
+  font-family: var(--font-eb), serif; font-size: 0.78rem;
+  color: var(--muted); font-style: italic; line-height: 1.4;
+}
+
+.tcWrap {
+  margin: 1.2rem 0; padding: 1rem 1.2rem;
+  background: rgba(212,175,55,0.04); border: 1px solid rgba(212,175,55,0.14);
+  border-radius: 10px;
+}
+.tcLabel {
+  display: flex; align-items: flex-start; gap: 0.6rem; cursor: pointer;
+  font-family: var(--font-eb), serif; font-size: 0.95rem; color: var(--text);
+  line-height: 1.5;
+}
+.tcLabel input { margin-top: 0.2rem; accent-color: var(--crimson); width: 16px; height: 16px; flex-shrink: 0; }
+.tcLabel a { color: var(--crimson); text-decoration: underline; }
+
+@media (max-width: 480px) {
+  .tiers { grid-template-columns: 1fr; }
+}

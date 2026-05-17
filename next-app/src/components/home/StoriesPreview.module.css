@@ -1,0 +1,30 @@
+/* index.html .stories-cta-slide background */
+.section { background: linear-gradient(180deg, rgba(255,248,240,0.7) 0%, var(--bg) 100%); position: relative; }
+.section::before {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image: url('/assets/Doodle.webp'); background-size: 520px auto;
+  background-repeat: repeat; background-position: center top; opacity: 0.04;
+}
+.grid {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,360px));
+  justify-content: center; gap: 1.5rem; padding: 0 4rem 4rem;
+  position: relative; z-index: 1;
+}
+.card {
+  background: rgba(255,255,255,0.88); backdrop-filter: blur(6px);
+  border: 1px solid var(--border); border-radius: 16px; padding: 2rem;
+  position: relative; overflow: hidden; transition: all 0.3s; text-align: center;
+}
+.card::before {
+  content: '\201C'; position: absolute; top: -1rem; left: 50%; transform: translateX(-50%);
+  font-family: 'Cormorant Garamond', serif; font-size: 6rem;
+  color: rgba(184,137,42,0.08); line-height: 1;
+}
+.card:hover { box-shadow: 0 12px 36px rgba(0,0,0,0.07); transform: translateY(-3px); }
+.names { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: var(--crimson); margin-bottom: 0.2rem; }
+/* story-year: index.html effective colour is crimson (!important override) */
+.year { font-family: 'Cinzel', serif; font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--crimson); margin-bottom: 0.8rem; }
+/* story-text: index.html effective size/line-height (!important override), italic retained */
+.text { font-family: 'EB Garamond', serif; font-size: 1.05rem; color: var(--muted); line-height: 1.72; font-style: italic; }
+
+@media (max-width: 768px) { .grid { padding: 0 1rem 3rem; } }

@@ -1,14 +1,26 @@
-'use client'
-import { useEffect } from 'react'
-import { useRouter } from 'next/navigation'
+import { Hero } from "@/components/home/Hero";
+import { StatsBar } from "@/components/home/StatsBar";
+import { ProcessSection } from "@/components/home/ProcessSection";
+import { FeaturesSection } from "@/components/home/FeaturesSection";
+import { CTABand } from "@/components/home/CTABand";
+import { StoriesPreview } from "@/components/home/StoriesPreview";
+import { AboutSection } from "@/components/home/AboutSection";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 
-// Middleware handles server-side routing to /m or /d.
-// This client-side fallback covers cases where middleware doesn't fire (e.g. cached static visits).
-export default function RootPage() {
-  const router = useRouter()
-  useEffect(() => {
-    const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
-    router.replace(isMobile ? '/m' : '/d')
-  }, [router])
-  return null
+export default function HomePage() {
+  return (
+    <>
+      <main>
+        <Hero />
+        <StatsBar />
+        <FeaturesSection />
+        <ProcessSection />
+        <StoriesPreview />
+        <CTABand />
+
+        {/* <AboutSection /> */}
+      </main>
+      <SiteFooter />
+    </>
+  );
 }

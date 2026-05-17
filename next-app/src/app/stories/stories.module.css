@@ -1,0 +1,21 @@
+.page { background: var(--ivory); min-height: 100vh; }
+.content { max-width: 1000px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; margin-top: 0.5rem; margin-bottom: 3rem; }
+
+.storyCard {
+  background: #fff; border-radius: 18px; padding: 1.8rem 1.5rem;
+  box-shadow: 0 6px 28px rgba(0,0,0,0.06); border: 1px solid rgba(212,175,55,0.14);
+  position: relative; overflow: hidden;
+}
+.storyCard::before {
+  content: '❝'; position: absolute; top: 1rem; right: 1.2rem;
+  font-size: 3rem; color: rgba(212,175,55,0.12); font-family: Georgia, serif; line-height: 1;
+}
+.storyYear { font-family: var(--font-josefin, Josefin Sans), sans-serif; font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+.storyNames { font-family: var(--font-cinzel, Cinzel), serif; font-size: 1rem; font-weight: 700; color: var(--crimson); margin-bottom: 0.2rem; }
+.storyLoc { font-family: var(--font-josefin, Josefin Sans), sans-serif; font-size: 0.62rem; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; margin-bottom: 0.8rem; }
+.storyMsg { font-family: var(--font-eb, 'EB Garamond'), serif; font-size: 0.95rem; color: var(--text); line-height: 1.7; font-style: italic; }
+
+.submitWrap { background: #fff; border-radius: 20px; padding: 2.5rem 2rem; box-shadow: 0 6px 28px rgba(0,0,0,0.06); border: 1px solid rgba(212,175,55,0.14); }
+.form { margin-top: 1.5rem; }

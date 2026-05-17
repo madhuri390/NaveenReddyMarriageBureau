@@ -1,0 +1,64 @@
+.glass {
+  position: relative; z-index: 1; width: 100%; max-width: 420px;
+  background: rgba(255,255,255,0.93); backdrop-filter: blur(32px) saturate(1.5);
+  border: 1px solid rgba(212,175,55,0.25); border-radius: 24px;
+  padding: 1.6rem 2.4rem 1.4rem;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.4), 0 1px 0 rgba(255,255,255,0.9), 0 0 0 1px rgba(212,175,55,0.1);
+}
+.glass::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg,var(--primary),#D4AF37,var(--primary-hover),#D4AF37,var(--primary));
+  border-radius: 24px 24px 0 0;
+}
+
+.logoRing { display: flex; justify-content: center; margin-bottom: 1rem; }
+.logoInner {
+  width: 84px; height: 84px; border-radius: 50%; background: #fff;
+  display: flex; align-items: center; justify-content: center; padding: 6px;
+  box-shadow: 0 0 0 3px rgba(123,31,46,0.18), 0 8px 28px rgba(123,31,46,0.12);
+  transition: box-shadow 0.3s;
+}
+.logoInner:hover { box-shadow: 0 0 0 3px rgba(123,31,46,0.4), 0 12px 36px rgba(123,31,46,0.2); }
+
+.lgTitle { font-family: 'Cinzel', serif; font-size: 0.88rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); text-align: center; margin-bottom: 0.25rem; }
+.lgSub { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-style: italic; color: var(--muted); text-align: center; margin-bottom: 0.45rem; }
+.lgCaste { display: inline-block; width: 100%; text-align: center; font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--crimson); background: rgba(123,31,46,0.05); border: 1px solid rgba(123,31,46,0.1); border-radius: 20px; padding: 0.28rem; margin-bottom: 1.6rem; }
+
+/* Underline input */
+.ui { position: relative; margin-bottom: 0.85rem; }
+.ui label { display: block; font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--primary); margin-bottom: 0.42rem; }
+.ui input {
+  width: 100%; background: transparent; border: none; border-bottom: 1.5px solid var(--border);
+  outline: none; padding: 0.55rem 0.2rem; font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem; color: var(--text); transition: border-color 0.3s;
+}
+.ui input::placeholder { color: rgba(123,31,46,0.22); font-style: italic; }
+.ui input:focus { border-bottom-color: var(--primary); }
+.uline {
+  position: absolute; bottom: 0; left: 0; width: 0; height: 1.5px;
+  background: linear-gradient(90deg,var(--primary),var(--primary-hover)); transition: width 0.4s;
+}
+.ui input:focus ~ .uline { width: 100%; }
+.eyeBtn { position: absolute; right: 0.2rem; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 0.88rem; color: var(--muted); opacity: 0.6; }
+.eyeBtn:hover { opacity: 1; }
+
+.ornLine { display: flex; align-items: center; gap: 0.6rem; margin: 0.7rem 0; }
+.ornLine::before, .ornLine::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(184,137,42,0.28), transparent); }
+.ornLine span { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+
+.googleBtn {
+  display: flex; align-items: center; gap: 0.55rem; justify-content: center;
+  width: 100%; padding: 0.55rem 1rem; border: 1.5px solid #e0e0e0; border-radius: 8px;
+  background: #fff; cursor: pointer; font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; color: #333;
+  transition: background 0.18s, border-color 0.18s; margin-bottom: 0.42rem;
+}
+.googleBtn:hover { background: #f5f5f5; border-color: #ccc; }
+
+.lgFoot { display: flex; justify-content: space-between; margin-top: 0.7rem; border-top: 1px solid rgba(184,137,42,0.1); padding-top: 0.65rem; }
+.glink { background: none; border: none; cursor: pointer; font-family: 'Cormorant Garamond', serif; font-size: 0.86rem; font-style: italic; color: var(--gold); transition: color 0.2s; text-decoration: none; }
+.glink:hover { color: var(--crimson); }
+
+@media (max-width: 768px) {
+  .glass { padding: 2rem 1.4rem; margin: 0 0.4rem; max-width: 100%; }
+}

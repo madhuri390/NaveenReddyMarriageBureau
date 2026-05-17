@@ -1,0 +1,10 @@
+.outer { min-height: 100vh; background: var(--ivory); }
+
+.wrap {
+  max-width: 680px; margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+@media (max-width: 480px) {
+  .wrap { padding: 1.5rem 1rem 4rem; }
+}

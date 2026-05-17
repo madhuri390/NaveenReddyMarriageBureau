@@ -1,0 +1,416 @@
+/* ════════════════════════════════════════════════════════════════
+   DESKTOP STYLES — min-width: 768px
+   Top navigation, left sidebar, 3-4 column grids
+   ════════════════════════════════════════════════════════════════ */
+
+@import "./variables.css";
+
+/* ── Hide mobile bottom nav on desktop ── */
+@media (min-width: 768px) {
+  .bottom-nav {
+    display: none !important;
+  }
+}
+
+/* ── Desktop pages layout ── */
+@media (min-width: 768px) {
+  .page {
+    display: none;
+    min-height: 100vh;
+    padding-top: var(--nav-h);
+    padding-left: 0;
+  }
+
+  .page.active {
+    display: block;
+  }
+
+  body.with-sidebar .page {
+    padding-left: 68px;
+  }
+
+  body.with-sidebar.sidebar-expanded .page {
+    padding-left: 245px;
+  }
+}
+
+/* ── Desktop Top Navigation ── */
+@media (min-width: 768px) {
+  .desktop-top-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 500;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(16px) saturate(1.5);
+    border-bottom: 1px solid var(--border-light);
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3rem;
+    box-shadow: 0 2px 20px rgba(123, 31, 46, 0.06);
+  }
+
+  .desktop-top-nav::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(123, 31, 46, 0.25),
+      transparent
+    );
+  }
+
+  .nav-logo-img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 0;
+    background: transparent;
+    display: block;
+  }
+
+  .nav-brand-text .nb-main {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.22rem;
+    font-weight: 600;
+    font-style: normal;
+    color: var(--crimson);
+    letter-spacing: 0.02em;
+    display: block;
+    line-height: 1.18;
+  }
+
+  .nav-brand-text .nb-sub {
+    font-family: "Josefin Sans", sans-serif;
+    font-size: 0.65rem;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    color: var(--gold2);
+    display: block;
+    margin-top: 0.12rem;
+    text-transform: uppercase;
+  }
+
+  /* ── Nav Links ── */
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.1rem;
+  }
+
+  .nav-link {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: "Cinzel", serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0.5rem 0.9rem;
+    transition: color var(--dur-mid) ease;
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    right: 50%;
+    height: 1.5px;
+    background: var(--gold2);
+    transition: all var(--dur-mid) ease;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    color: var(--crimson);
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    left: 0.9rem;
+    right: 0.9rem;
+  }
+
+  /* ── Nav Right buttons ── */
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .btn-nav-in {
+    background: transparent;
+    border: 1.5px solid rgba(123, 31, 46, 0.3);
+    border-radius: 50px;
+    padding: 0.48rem 1.5rem;
+    cursor: pointer;
+    font-family: "Cinzel", serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--primary);
+    transition: all var(--dur-mid) ease;
+  }
+
+  .btn-nav-in:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  .btn-nav-up {
+    background: linear-gradient(135deg, #9b2f40, #7b1f2e);
+    border: none;
+    border-radius: 50px;
+    padding: 0.5rem 1.6rem;
+    cursor: pointer;
+    font-family: "Cinzel", serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #fff;
+    box-shadow: 0 4px 18px rgba(123, 31, 46, 0.28);
+    transition: all var(--dur-mid) ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-nav-up::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+      105deg,
+      transparent 40%,
+      rgba(212, 175, 55, 0.35) 50%,
+      transparent 60%
+    );
+    transition: left 0.55s var(--ease-out);
+    pointer-events: none;
+  }
+
+  .btn-nav-up:hover {
+    box-shadow: 0 7px 26px rgba(123, 31, 46, 0.42);
+    transform: translateY(-1px);
+  }
+
+  .btn-nav-up:hover::after {
+    left: 140%;
+  }
+}
+
+/* ── Desktop Left Sidebar ── */
+@media (min-width: 1024px) {
+  .desktop-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 68px;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(16px) saturate(1.5);
+    border-right: 1px solid var(--border-light);
+    z-index: 450;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 2rem;
+    gap: 1.5rem;
+    transition: width 0.25s ease;
+    overflow-y: auto;
+  }
+
+  .desktop-sidebar.expanded {
+    width: 245px;
+    align-items: flex-start;
+    padding-left: 1.5rem;
+  }
+
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem;
+    border-radius: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: "Cinzel", serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    transition: all var(--dur-mid) ease;
+    white-space: nowrap;
+    position: relative;
+  }
+
+  .sidebar-item:hover {
+    background: rgba(184, 137, 42, 0.1);
+    color: var(--primary);
+  }
+
+  .sidebar-item.active {
+    color: var(--primary);
+  }
+
+  .sidebar-item.active::before {
+    content: "";
+    position: absolute;
+    left: -1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 28px;
+    background: linear-gradient(180deg, var(--crimson), var(--gold));
+    border-radius: 0 3px 3px 0;
+    animation: slideDown var(--dur-mid) ease;
+  }
+
+  .sidebar-item svg {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+
+  .sidebar-item span {
+    opacity: 0;
+    transition: opacity var(--dur-mid) ease;
+  }
+
+  .desktop-sidebar.expanded .sidebar-item span {
+    opacity: 1;
+  }
+
+  @keyframes slideDown {
+    from {
+      height: 0;
+    }
+    to {
+      height: 28px;
+    }
+  }
+}
+
+/* ── Desktop Cards ── */
+@media (min-width: 768px) {
+  .profile-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 2rem;
+    padding-top: calc(var(--nav-h) + 2rem);
+  }
+
+  .profile-card {
+    aspect-ratio: 3/4;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--white);
+    box-shadow: var(--sh-card);
+    cursor: pointer;
+    position: relative;
+    transition: all var(--dur-mid) ease;
+  }
+
+  .profile-card:hover {
+    transform: translateY(-8px);
+    box-shadow:
+      var(--sh-hover),
+      0 0 0 1.5px var(--gold),
+      var(--sh-gold);
+  }
+}
+
+@media (min-width: 900px) {
+  .profile-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 4px;
+    padding-bottom: 20px;
+  }
+}
+
+/* ── Desktop 3D Profile Fan - Always visible ── */
+@media (min-width: 768px) {
+  .profile-fan-container {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    perspective: 1200px;
+  }
+
+  .profile-fan-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .profile-fan-card {
+    position: absolute;
+    width: 280px;
+    height: 420px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--sh-card);
+    cursor: pointer;
+    top: 50%;
+    left: 50%;
+    transform-origin: center center;
+  }
+
+  .profile-fan-card.fan-center {
+    z-index: 2;
+    transform: translateX(-50%) translateY(-50%) translateZ(50px);
+    opacity: 1;
+  }
+
+  .profile-fan-card.fan-left {
+    z-index: 1;
+    transform: translateX(calc(-50% - 120px)) translateY(-50%) translateZ(-30px)
+      scale(0.92) rotateY(25deg);
+    opacity: 0.7;
+  }
+
+  .profile-fan-card.fan-right {
+    z-index: 1;
+    transform: translateX(calc(-50% + 120px)) translateY(-50%) translateZ(-30px)
+      scale(0.92) rotateY(-25deg);
+    opacity: 0.7;
+  }
+
+  .profile-fan-card:hover {
+    filter: brightness(1.08);
+  }
+}
+
+/* ── Desktop form fields ── */
+@media (min-width: 768px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="tel"],
+  select,
+  textarea {
+    min-height: 48px;
+    padding: 1rem;
+    font-size: 1rem;
+  }
+}

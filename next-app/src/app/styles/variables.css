@@ -1,0 +1,110 @@
+/* ════════════════════════════════════════════════════════════════
+   LUXURY MATRIMONY PLATFORM — CSS CUSTOM PROPERTIES
+   Crimson, Gold, Ivory luxury color system
+   ════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Primaries — deep crimson ── */
+  --primary: #7B1F2E;
+  --primary-hover: #9B2F40;
+  --primary-light: #FFF0F2;
+  --crimson: #7B1F2E;
+  --crimson2: #9B2F40;
+  --primary2: #9B2F40;
+
+  /* ── Gold — multi-stop metallic ── */
+  --gold: #B8892A;
+  --gold-bright: #D4AF37;
+  --gold-metal: linear-gradient(135deg, #C9A84C 0%, #E8C96A 28%, #B8892A 55%, #D4AF37 80%, #9A6C1A 100%);
+  --gold-bg: #FDF3E0;
+  --gold2: #8B5E3C;
+  --gold3: #E8C4A0;
+  --gold4: #FFF8EC;
+
+  /* ── Backgrounds — all warm ivory, zero ash/grey ── */
+  --bg: #FFFBF5;
+  --bg-warm: #FDF8EF;
+  --bg-champagne: #FAF0E6;
+  --bg-blush: #FFF8F5;
+  --offwhite: #FFFBF5;
+  --cream: #FDF8EF;
+  --white: #FFFFFF;
+
+  /* ── Text — warm brown, zero grey ── */
+  --text: #1A0A08;
+  --text-body: #3D1C0E;
+  --text-sub: #5C2E1A;
+  --text-muted: #7A4030;
+  --muted: #7A4030;
+  --text2: #3D1C0E;
+
+  /* ── Borders ── */
+  --border: #E8C98A;
+  --border-light: #F5E4CC;
+
+  /* ── Shadows — crimson + gold tints ── */
+  --sh-soft: 0 2px 16px rgba(123, 31, 46, 0.07);
+  --sh-card: 0 4px 28px rgba(123, 31, 46, 0.10);
+  --sh-hover: 0 12px 44px rgba(123, 31, 46, 0.18);
+  --sh-gold: 0 8px 32px rgba(184, 137, 42, 0.22);
+  --sh-cta: 0 6px 24px rgba(123, 31, 46, 0.30);
+
+  /* ── Layout — nav heights ── */
+  --nav-h: 72px;
+  --bottom-nav-h: 60px;
+
+  /* ── Animation tokens ── */
+  --dur-fast: 150ms;
+  --dur-mid: 280ms;
+  --dur-slow: 500ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   ANIMATION KEYFRAMES
+   ════════════════════════════════════════════════════════════════ */
+
+@keyframes navSlideDown {
+  from { transform: translateY(-64px); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+
+@keyframes heroFadeUp {
+  from { transform: translateY(18px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+@keyframes shimmerSweep {
+  0%   { left: -100%; }
+  100% { left: 140%;  }
+}
+
+@keyframes scrollRevealIn {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes sfPulseWa {
+  0%, 100% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5); }
+  50%       { box-shadow: 0 0 0 6px rgba(37, 211, 102, 0.18), 0 4px 26px rgba(37, 211, 102, 0.72); }
+}
+
+@keyframes sfPulseIg {
+  0%, 100% { box-shadow: 0 4px 20px rgba(193, 53, 132, 0.5); }
+  50%       { box-shadow: 0 0 0 6px rgba(193, 53, 132, 0.18), 0 4px 26px rgba(193, 53, 132, 0.72); }
+}
+
+@keyframes twBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+@keyframes fanSelectPulse {
+  0%, 100% { transform: scale(1);    }
+  50%       { transform: scale(1.08); }
+}
+
+@keyframes fanArrivedGlow {
+  0%   { box-shadow: 0 0 0 0  rgba(212, 175, 55, 0.7); }
+  100% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
+}

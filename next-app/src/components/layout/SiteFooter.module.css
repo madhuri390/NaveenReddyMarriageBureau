@@ -1,0 +1,112 @@
+.footerTop {
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  padding: 3rem 4rem 2rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 2rem;
+}
+.brand {
+}
+.brandLogo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.8rem;
+}
+.brandName {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--primary);
+}
+.brand p {
+  font-family: "EB Garamond", serif;
+  font-size: 0.88rem;
+  color: var(--text2);
+  line-height: 1.85;
+}
+
+.col h4 {
+  font-family: "Cinzel", serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--primary);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.8rem;
+  text-transform: uppercase;
+}
+.col ul {
+  list-style: none;
+}
+.col li {
+  margin-bottom: 0.5rem;
+}
+.col a {
+  font-family: "EB Garamond", serif;
+  font-size: 0.95rem;
+  color: var(--text2);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.col a:hover {
+  color: var(--gold3);
+}
+
+.contactRow {
+  text-align: center;
+  font-family: "EB Garamond", serif;
+  font-size: 0.9rem;
+  color: var(--text2);
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.contactRow a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.contactRow a:hover {
+  color: var(--gold3);
+}
+
+.footerBottom {
+  background: var(--primary);
+  padding: 0.9rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.footerBottom p {
+  font-family: "EB Garamond", serif;
+  font-size: 0.9rem;
+  color: rgba(255, 217, 160, 0.75);
+  font-style: italic;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .footerTop {
+    padding: 2rem 1.2rem 1.5rem;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .footerBottom {
+    padding: 0.9rem 1.2rem;
+    flex-direction: column;
+    text-align: center;
+  }
+  .contactRow {
+    text-align: center;
+  }
+}

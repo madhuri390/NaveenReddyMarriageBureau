@@ -1,0 +1,400 @@
+/* ════════════════════════════════════════════════════════════════
+   MOBILE STYLES — max-width: 767px
+   Bottom navigation, full-width cards, touch-optimized
+   ════════════════════════════════════════════════════════════════ */
+
+@import "./variables.css";
+
+/* ── Mobile pages layout ── */
+.page {
+  display: none;
+  min-height: 100vh;
+  padding-top: 0;
+  padding-bottom: var(--bottom-nav-h);
+}
+
+.page.active {
+  display: block;
+}
+
+/* ── Bottom Navigation ── */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 700;
+  background: var(--white);
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-shadow: 0 -2px 16px rgba(123, 31, 46, 0.07);
+  height: var(--bottom-nav-h);
+}
+
+.bnav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 0.3rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  gap: 0.2rem;
+  position: relative;
+  min-height: 56px;
+  transition: color var(--dur-mid) ease;
+}
+
+.bnav-item.active {
+  color: var(--primary);
+}
+
+.bnav-item.active::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 25%;
+  right: 25%;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 0 0 2px 2px;
+}
+
+.bnav-item svg {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+}
+
+.bnav-badge {
+  position: absolute;
+  top: 6px;
+  right: calc(50% - 16px);
+  background: var(--primary);
+  color: #fff;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 0.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Mobile Header ── */
+.mobile-top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 600;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(16px) saturate(1.5);
+  border-bottom: 1px solid var(--border-light);
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+  box-shadow: 0 2px 20px rgba(123, 31, 46, 0.06);
+}
+
+.mobile-top-nav::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(123, 31, 46, 0.25),
+    transparent
+  );
+}
+
+/* ── Mobile Brand ── */
+.nav-brand-mobile {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--crimson);
+}
+
+.nav-brand-mobile img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+/* ── Mobile hamburger menu ── */
+.hamburger-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.hamburger-btn span {
+  width: 24px;
+  height: 2px;
+  background: var(--text-muted);
+  border-radius: 1px;
+  transition: all var(--dur-fast) ease;
+}
+
+.hamburger-btn.active span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.hamburger-btn.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger-btn.active span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* ── Mobile Cards ── */
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 12px;
+  padding-top: 68px;
+  padding-bottom: calc(var(--bottom-nav-h) + 12px);
+}
+
+.profile-card {
+  aspect-ratio: 3/4;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--white);
+  box-shadow: var(--sh-card);
+  cursor: pointer;
+  position: relative;
+}
+
+/* ── Form fields - touch targets ── */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.75rem;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  font-family: "EB Garamond", serif;
+  font-size: 1rem;
+  color: var(--text-body);
+  background: var(--white);
+  transition:
+    border-color var(--dur-mid) ease,
+    box-shadow var(--dur-mid) ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="tel"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+/* ── 3D Profile Fan - Mobile: Single card by default ── */
+.profile-fan-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1200px;
+}
+
+.profile-fan-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.profile-fan-card {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--sh-card);
+  transition: all var(--dur-mid) ease;
+  cursor: pointer;
+}
+
+.profile-fan-card.fan-center {
+  left: 50%;
+  top: 50%;
+  transform: translateX(-50%) translateY(-50%) translateZ(50px);
+  z-index: 2;
+}
+
+.profile-fan-card.fan-left {
+  left: 50%;
+  top: 50%;
+  transform: translateX(calc(-50% - 96px)) translateY(-50%) translateZ(-30px)
+    scale(0.88);
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.profile-fan-card.fan-right {
+  left: 50%;
+  top: 50%;
+  transform: translateX(calc(-50% + 96px)) translateY(-50%) translateZ(-30px)
+    scale(0.88);
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Primary Button ── */
+.btn-prim {
+  background: linear-gradient(135deg, #9b2f40 0%, #7b1f2e 60%, #5a1520 100%);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 0.85rem 2rem;
+  font-family: "Cinzel", serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(123, 31, 46, 0.28);
+  position: relative;
+  overflow: hidden;
+  transition: all var(--dur-mid) ease;
+}
+
+.btn-prim::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(212, 175, 55, 0.35) 50%,
+    transparent 60%
+  );
+  transition: left 0.55s var(--ease-out);
+  pointer-events: none;
+}
+
+.btn-prim:hover {
+  box-shadow: 0 7px 26px rgba(123, 31, 46, 0.42);
+  transform: translateY(-1px);
+}
+
+.btn-prim:hover::after {
+  left: 140%;
+}
+
+.btn-prim:active {
+  transform: translateY(0);
+}
+
+/* ── Like/Heart Button - Mobile ── */
+.like-btn {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+  transition: all var(--dur-fast) ease;
+}
+
+.like-btn:active {
+  transform: scale(1.15);
+}
+
+.like-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 2;
+  transition: all var(--dur-mid) ease;
+}
+
+.like-btn.active svg {
+  fill: #e8002d;
+  stroke: #e8002d;
+}
+
+/* ── Avatar ── */
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--gold-bg);
+  border: 2px solid var(--border);
+}
+
+.avatar.lg {
+  width: 120px;
+  height: 120px;
+}
+
+/* ── Badge ── */
+.badge {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  background: var(--primary);
+  color: white;
+  border-radius: 50px;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.badge.gold {
+  background: var(--gold);
+  color: white;
+}

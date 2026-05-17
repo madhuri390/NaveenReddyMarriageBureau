@@ -13,14 +13,6 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
-  {
-    // jsx-a11y static analysis cannot trace React.cloneElement id injection used
-    // by the Field component. The rendered markup IS accessible — linter false positives.
-    rules: {
-      "jsx-a11y/select-has-an-accessible-name": "off",
-      "jsx-a11y/label-has-associated-control": "off",
-    },
-  },
 ]);
 
 export default eslintConfig;

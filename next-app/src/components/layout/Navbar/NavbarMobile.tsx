@@ -30,7 +30,7 @@ export function NavbarMobile() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
-  const { firebaseUser } = useStore();
+  const { firebaseUser, openLogin } = useStore();
   const isLoggedIn = !!firebaseUser;
   const [firstLoad, setFirstLoad] = useState(false);
 
@@ -95,7 +95,7 @@ export function NavbarMobile() {
             <button className={styles.btnNavIn} onClick={handleSignOut}>Sign Out</button>
           ) : (
             <>
-              <button className={styles.btnNavIn} onClick={() => handleNav('/login')}>Login</button>
+              <button className={styles.btnNavIn} onClick={() => { setOpen(false); openLogin(); }}>Login</button>
               <button className={styles.btnNavUp} onClick={() => handleNav('/signup')}>Sign Up</button>
             </>
           )}

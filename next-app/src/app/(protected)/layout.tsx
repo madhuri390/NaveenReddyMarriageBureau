@@ -5,13 +5,14 @@ import { useStore } from '@/store/useStore';
 
 export default function ProtectedLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
-  const { firebaseUser, authLoading } = useStore();
+  const { firebaseUser, authLoading, openLogin } = useStore();
 
   useEffect(() => {
     if (!authLoading && !firebaseUser) {
-      router.replace('/login');
+      router.replace('/');
+      openLogin();
     }
-  }, [authLoading, firebaseUser, router]);
+  }, [authLoading, firebaseUser, router, openLogin]);
 
   if (authLoading) {
     return (

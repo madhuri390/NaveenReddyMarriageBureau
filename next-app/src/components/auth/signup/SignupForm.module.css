@@ -1,10 +1,57 @@
-.outer { min-height: 100vh; background: var(--ivory); }
-
-.wrap {
-  max-width: 680px; margin: 0 auto;
-  padding: 2rem 1.5rem 4rem;
+.outer {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 90% 50% at 10% 0%, rgba(235, 195, 160, 0.35) 0%, transparent 50%),
+    radial-gradient(ellipse 70% 45% at 90% 100%, rgba(255, 210, 185, 0.28) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 40% at 50% 50%, rgba(255, 235, 210, 0.2) 0%, transparent 70%),
+    linear-gradient(180deg, #fff3eb 0%, #fffbf5 40%, #fff8f0 100%);
 }
-
-@media (max-width: 480px) {
-  .wrap { padding: 1.5rem 1rem 4rem; }
+.regHead {
+  text-align: center;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 1;
+}
+.regHeadKick {
+  font-family: "Cinzel", serif;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.3rem;
+}
+.regHeadSub {
+  font-family: "EB Garamond", serif;
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-style: italic;
+}
+.regHeadPill {
+  margin-top: 0.6rem;
+  font-family: "Cinzel", serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  background: rgba(123, 31, 46, 0.05);
+  border: 1px solid rgba(123, 31, 46, 0.1);
+  border-radius: 20px;
+  padding: 0.3rem 1.2rem;
+  display: inline-block;
+}
+.formStep {
+  position: relative;
+  z-index: 1;
+  animation: stepIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes stepIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

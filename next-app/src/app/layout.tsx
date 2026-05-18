@@ -6,6 +6,7 @@ import { AuthProvider } from '@/components/providers/AuthProvider';
 import { ToastProvider } from '@/components/ui/Toast';
 import { SocialStack } from '@/components/ui/SocialStack';
 import { Navbar } from '@/components/layout/Navbar';
+import { LoginDialog } from '@/components/auth/LoginDialog';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AuthProvider>
           <Navbar />
           {children}
+          <LoginDialog />
           <ToastProvider />
           <SocialStack />
         </AuthProvider>

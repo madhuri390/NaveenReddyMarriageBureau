@@ -28,7 +28,7 @@ const DASH_LINKS = [
 export function NavbarDesktop() {
   const pathname = usePathname();
   const router = useRouter();
-  const { firebaseUser, profile } = useStore();
+  const { firebaseUser, profile, openLogin } = useStore();
   const isLoggedIn = !!firebaseUser;
   const [firstLoad, setFirstLoad] = useState(false);
 
@@ -80,7 +80,7 @@ export function NavbarDesktop() {
           </>
         ) : (
           <>
-            <Link href="/login" className={styles.btnNavIn}>Login</Link>
+            <button type="button" className={styles.btnNavIn} onClick={openLogin}>Login</button>
             <Link href="/signup" className={styles.btnNavUp}>Sign Up</Link>
           </>
         )}

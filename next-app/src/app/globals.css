@@ -735,6 +735,156 @@ img {
 }
 
 /* ════════════════════════════════════════════════════════════════
+   SIGNUP FLOW — ported 1:1 from index.html
+   ════════════════════════════════════════════════════════════════ */
+.signup-trust-strip {
+  display: flex; align-items: center; justify-content: center; gap: 1.8rem; flex-wrap: wrap;
+  background: linear-gradient(135deg, #7B1F2E 0%, #5A1520 100%);
+  padding: 0.7rem 2rem;
+}
+.sts-item {
+  display: flex; align-items: center; gap: 0.45rem;
+  font-family: "Josefin Sans", sans-serif; font-size: 0.62rem; font-weight: 600;
+  letter-spacing: 0.07em; text-transform: uppercase; color: rgba(255, 248, 220, 0.88);
+}
+.sts-item svg { color: rgba(212, 175, 55, 0.9); flex-shrink: 0; }
+
+.reg-wrap { max-width: 860px; margin: 0 auto; padding: 2.5rem 2rem 5rem; }
+
+/* Pre-step screens */
+.pre-step-screen { max-width: 560px; margin: 0 auto; padding: 2.8rem 2rem 2.2rem; text-align: center; }
+.pre-step-icon { font-size: 3rem; margin-bottom: 0.6rem; line-height: 1; display: block; }
+.pre-step-title { font-family: "Cinzel", serif; font-size: 1rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--crimson); margin-bottom: 0.4rem; }
+.pre-step-sub { font-family: "Cormorant Garamond", serif; font-size: 1.15rem; font-style: italic; color: var(--muted); margin-bottom: 2.2rem; line-height: 1.6; }
+
+.psf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; max-width: 480px; margin: 0 auto 2rem; }
+.psf-card {
+  border: 1.5px solid rgba(184, 137, 42, 0.22); border-radius: 18px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.55rem;
+  background: rgba(255, 255, 255, 0.96); cursor: pointer; padding: 1.4rem 0.6rem;
+  transition: all 0.25s var(--ease-out);
+}
+.psf-card:hover { border-color: var(--crimson); transform: translateY(-3px); box-shadow: 0 10px 28px rgba(123, 31, 46, 0.12); }
+.psf-card.sel { border-color: var(--crimson); background: linear-gradient(135deg, rgba(123, 31, 46, 0.07), rgba(184, 137, 42, 0.07)); box-shadow: 0 0 0 2px rgba(123, 31, 46, 0.25); }
+.psf-card-icon { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(123, 31, 46, 0.06); transition: background 0.25s; }
+.psf-card-icon svg { color: var(--primary); transition: color 0.25s; }
+.psf-card.sel .psf-card-icon { background: linear-gradient(135deg, var(--crimson), var(--primary-hover)); }
+.psf-card.sel .psf-card-icon svg { color: #fff; }
+.psf-card-lbl { font-family: "Cinzel", serif; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-sub); }
+.psf-card.sel .psf-card-lbl { color: var(--crimson); }
+.psf-heart-wrap { width: 100%; overflow: hidden; }
+.psf-heart { position: relative; width: 480px; height: 460px; margin: 1.6rem auto 0; }
+.psf-heart .psf-card { position: absolute; width: 140px; height: 140px; }
+.psf-heart .psf-card-self { border-color: rgba(123, 31, 46, 0.45); background: linear-gradient(135deg, rgba(123, 31, 46, 0.05), rgba(184, 137, 42, 0.05)); box-shadow: 0 0 0 2px rgba(123, 31, 46, 0.25), 0 8px 24px rgba(123, 31, 46, 0.12); }
+
+.pse-back-link { background: none; border: none; cursor: pointer; font-family: "EB Garamond", serif; font-size: 0.92rem; color: var(--muted); display: inline-flex; align-items: center; gap: 0.3rem; margin-bottom: 1.4rem; padding: 0; }
+.pse-back-link:hover { color: var(--crimson); }
+.pse-gender-row { display: flex; gap: 0.7rem; margin-bottom: 1.5rem; }
+.pse-gender-btn { flex: 1; padding: 0.72rem 0.5rem; border: 1.5px solid rgba(184, 137, 42, 0.22); border-radius: 12px; background: rgba(255, 255, 255, 0.96); cursor: pointer; font-family: "Cinzel", serif; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text); transition: all 0.2s; }
+.pse-gender-btn.sel { border-color: var(--crimson); background: rgba(123, 31, 46, 0.06); color: var(--crimson); }
+
+/* Top progress bar */
+.signup-progress-wrap { padding: 1.2rem 2rem 0; max-width: 680px; margin: 0 auto; }
+.sp-step-label { font-family: "Josefin Sans", sans-serif; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+.sp-bar-track { height: 4px; background: rgba(184, 137, 42, 0.2); border-radius: 2px; overflow: hidden; }
+.sp-bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--gold)); border-radius: 2px; transition: width 0.5s var(--ease-out); }
+.sp-step-names { display: flex; justify-content: space-between; margin-top: 0.4rem; }
+.sp-sn { font-family: "Josefin Sans", sans-serif; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); transition: color 0.25s; }
+.sp-sn.active { color: var(--primary); font-weight: 600; }
+
+/* Numbered step bar */
+.step-bar { display: flex; align-items: flex-start; margin-bottom: 2.5rem; background: #fff; border-radius: 16px; padding: 1.2rem 1.5rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06); border: 1px solid rgba(212, 175, 55, 0.14); }
+.step-item { flex: 1; text-align: center; position: relative; }
+.step-item::after { content: ""; position: absolute; top: 20px; left: calc(50% + 22px); right: calc(-50% + 22px); height: 2px; background: rgba(212, 175, 55, 0.2); transition: background 0.4s; }
+.step-item.done::after { background: linear-gradient(90deg, #7B1F2E, rgba(184, 137, 42, 0.4)); }
+.step-item:last-child::after { display: none; }
+.step-circle { width: 40px; height: 40px; border: 2px solid rgba(212, 175, 55, 0.28); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.45rem; font-family: "Cinzel", serif; font-size: 0.75rem; font-weight: 700; color: rgba(107, 83, 64, 0.5); position: relative; z-index: 2; background: rgba(253, 248, 239, 0.9); transition: all 0.3s var(--ease-out); }
+.step-item.active .step-circle { background: linear-gradient(135deg, #7B1F2E, #9B2F40); border-color: var(--primary); color: #FFF8EC; box-shadow: 0 4px 18px rgba(123, 31, 46, 0.35), 0 0 0 4px rgba(123, 31, 46, 0.12); transform: scale(1.1); }
+.step-item.done .step-circle { background: linear-gradient(135deg, #B8892A, #D4AF37); border-color: var(--gold-bright); color: #fff; box-shadow: 0 4px 14px rgba(184, 137, 42, 0.3); }
+.step-item.done { cursor: pointer; }
+.step-item.done:hover .step-circle { transform: scale(1.08); }
+.step-lbl { font-family: "Josefin Sans", sans-serif; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(107, 83, 64, 0.5); }
+.step-item.active .step-lbl { color: var(--primary); font-weight: 700; letter-spacing: 0.08em; }
+.step-item.done .step-lbl { color: var(--gold); }
+
+/* Marital status cards */
+.ms-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+.ms-card { border: 1.5px solid rgba(184, 137, 42, 0.2); border-radius: 12px; padding: 1rem 0.7rem; text-align: center; cursor: pointer; transition: all 0.22s; background: #fff; position: relative; }
+.ms-card:hover { border-color: var(--crimson); background: rgba(123, 31, 46, 0.04); transform: translateY(-2px); }
+.ms-card.sel { border-color: var(--crimson); background: rgba(123, 31, 46, 0.06); box-shadow: 0 0 0 2px rgba(123, 31, 46, 0.14); }
+.ms-card.sel::after { content: "✓"; position: absolute; top: 7px; right: 9px; font-size: 0.65rem; color: var(--crimson); }
+.ms-card-icon { font-size: 1.5rem; margin-bottom: 0.28rem; }
+.ms-card-lbl { font-family: "Cinzel", serif; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.08em; color: var(--text); line-height: 1.4; }
+
+.info-pill-row { display: flex; gap: 0.65rem; flex-wrap: wrap; margin-top: 0.3rem; margin-bottom: 0.4rem; }
+.info-pill { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.45rem 0.9rem; background: rgba(27, 94, 32, 0.08); border: 1.5px solid rgba(27, 94, 32, 0.25); border-radius: 20px; font-family: "Cinzel", serif; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(18, 78, 18, 0.9); }
+.info-pill::before { content: "✓"; font-size: 0.6rem; }
+
+/* Tier cards */
+.tier-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.tc-tier { border: 1px solid var(--border); border-radius: 16px; padding: 1.4rem 0.9rem; text-align: center; cursor: pointer; transition: all 0.3s; background: var(--white); box-shadow: var(--sh-soft); position: relative; overflow: hidden; }
+.tc-tier::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--crimson), var(--gold2)); transform: scaleX(0); transition: transform 0.3s; border-radius: 16px 16px 0 0; }
+.tc-tier:hover::before, .tc-tier.sel::before { transform: scaleX(1); }
+.tc-tier:hover, .tc-tier.sel { border-color: var(--gold); box-shadow: 0 4px 20px rgba(184, 137, 42, 0.14); transform: translateY(-2px); }
+.tc-tier-icon { font-size: 1.5rem; margin-bottom: 0.3rem; }
+.tc-tier-name { font-family: "Cinzel", serif; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; color: var(--crimson); margin-bottom: 0.15rem; }
+.tc-tier-price { font-family: "Cormorant Garamond", serif; font-size: 1rem; font-weight: 600; color: var(--gold); }
+.tc-tier-note { font-family: "EB Garamond", serif; font-size: 0.7rem; font-style: italic; color: var(--muted); margin-top: 0.2rem; line-height: 1.4; white-space: pre-line; }
+
+/* Terms & checkbox */
+.tc-scroll { background: rgba(253, 246, 216, 0.35); border: 1px solid rgba(184, 137, 42, 0.14); border-radius: 12px; padding: 1.1rem 1.3rem; max-height: 140px; overflow-y: auto; font-family: "EB Garamond", serif; font-size: 0.82rem; color: var(--muted); line-height: 1.9; margin-bottom: 0.9rem; }
+.tc-scroll h4 { font-family: "Cinzel", serif; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--crimson); margin-bottom: 0.5rem; }
+.tc-scroll p { margin-bottom: 0.6rem; }
+.chk-row { display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 1.1rem; }
+.chk-row input { margin-top: 4px; accent-color: var(--gold); flex-shrink: 0; width: 13px; height: 13px; }
+.chk-row label { font-family: "EB Garamond", serif; font-size: 0.82rem; color: var(--muted); line-height: 1.7; cursor: pointer; }
+.form-sec > .tier-row { padding: 1.5rem 1.6rem; }
+.form-sec > .chk-row { padding: 0 1.6rem; }
+.form-sec > .chk-row:last-child { padding-bottom: 1.4rem; }
+.form-sec > .tc-scroll { margin: 1.2rem 1.6rem 0; }
+.form-sec > .tc-scroll:last-child { margin-bottom: 1.4rem; }
+.form-sec > .ms-cards { padding: 1.5rem 1.6rem; }
+
+.step-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 1.6rem; gap: 0.8rem; }
+
+/* Income inline display */
+.income-display { font-family: "Cormorant Garamond", serif; font-size: 0.95rem; font-style: italic; color: var(--gold); margin-top: 0.35rem; min-height: 1.1rem; }
+
+/* Review step */
+.rev-section { margin-bottom: 1.4rem; }
+.rev-sec-title { font-family: "Cinzel", serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--crimson); border-bottom: 1px solid rgba(184, 137, 42, 0.15); padding-bottom: 0.35rem; margin-bottom: 0.8rem; }
+.rev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem 1.4rem; }
+.rev-item { border-bottom: 1px solid rgba(184, 137, 42, 0.08); padding: 0.35rem 0; }
+.rev-lbl { font-family: "Cinzel", serif; font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.1rem; }
+.rev-val { font-family: "EB Garamond", serif; font-size: 0.92rem; color: var(--text); }
+.rev-val.empty { color: rgba(107, 83, 64, 0.35); font-style: italic; }
+
+/* Tier recommendation modal */
+.tier-rec-ov { position: fixed; inset: 0; z-index: 900; background: rgba(10, 5, 0, 0.6); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.tier-rec-modal { background: var(--white); border-radius: 20px; max-width: 580px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 2rem; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4); border: 1px solid rgba(212, 175, 55, 0.25); }
+.trc-tier { border: 1.5px solid var(--border); border-radius: 14px; padding: 1.1rem 1rem; cursor: pointer; transition: all 0.25s; margin-bottom: 0.8rem; }
+.trc-tier:hover { border-color: var(--gold); }
+.trc-tier.recommended { border-color: var(--crimson); background: rgba(123, 31, 46, 0.05); box-shadow: 0 0 0 2px rgba(123, 31, 46, 0.16); }
+
+@media (max-width: 768px) {
+  .reg-wrap { padding: 1.5rem 1rem 4rem; }
+  .pre-step-screen { padding: 1.8rem 1rem 1.5rem; }
+  .signup-progress-wrap { padding: 0.8rem 1rem 0; }
+  .sp-step-names { overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 0.5rem; padding-bottom: 0.2rem; flex-wrap: nowrap; }
+  .sp-sn { flex-shrink: 0; font-size: 0.55rem; }
+  .pse-gender-row { gap: 0.5rem; }
+  .pse-gender-btn { flex: 1; font-size: 0.72rem; padding: 0.6rem 0.5rem; }
+  .psf-grid { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; max-width: 100%; }
+  .psf-heart { width: 100%; height: auto; }
+  .psf-heart .psf-card { position: static; width: 100%; height: auto; }
+  .psf-heart { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+  .step-bar { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .step-item { min-width: 70px; }
+  .tier-row { grid-template-columns: 1fr; }
+  .rev-grid { grid-template-columns: 1fr; }
+}
+
+/* ════════════════════════════════════════════════════════════════
    SPINNING GOLD BORDERS + "HOW WE WORK" SECTION
    Global on purpose: @property / @keyframes that only mutate a custom
    property do not reliably register inside CSS modules under

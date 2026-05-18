@@ -22,6 +22,11 @@ interface AppStore {
   showToast: (message: string) => void;
   clearToast: () => void;
 
+  // Login dialog
+  loginOpen: boolean;
+  openLogin: () => void;
+  closeLogin: () => void;
+
   // Browse filters
   browseSearch: string;
   browseFilters: Record<string, string>;
@@ -41,6 +46,10 @@ export const useStore = create<AppStore>((set) => ({
   toast: null,
   showToast: (message) => set({ toast: { message, id: Date.now() } }),
   clearToast: () => set({ toast: null }),
+
+  loginOpen: false,
+  openLogin: () => set({ loginOpen: true }),
+  closeLogin: () => set({ loginOpen: false }),
 
   browseSearch: '',
   browseFilters: {},

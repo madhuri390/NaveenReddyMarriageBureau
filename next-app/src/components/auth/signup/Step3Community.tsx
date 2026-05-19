@@ -1,6 +1,7 @@
 'use client';
 import { FormData, Patch } from './types';
-import { TextF, SelectF } from './fields';
+import { SelectF } from './fields';
+import { CustomSelect } from './CustomSelect';
 import { GOTRAS, FATHER_GOTRAS, NAKSHATRAS, RASHIS } from './options';
 
 export function Step3Community({ data, update }: { data: FormData; update: (p: Patch) => void }) {
@@ -17,8 +18,28 @@ export function Step3Community({ data, update }: { data: FormData; update: (p: P
         </div>
       </div>
       <div className="g2">
-        <TextF data={data} update={update} k="gotra" label="Sub-Caste / Gotra *" ph="Type or search gotra…" list="gotraList" listItems={GOTRAS} />
-        <TextF data={data} update={update} k="fatherGotra" label="Father's Gotra" ph="Type gotra…" list="fGotraList" listItems={FATHER_GOTRAS} />
+        <div className="ff">
+          <label>Sub-Caste / Gotra *</label>
+          <CustomSelect
+            value={data.gotra}
+            options={GOTRAS}
+            placeholder="Type or search gotra…"
+            header="Sub-Caste / Gotra"
+            allowCustom
+            onChange={(v) => update({ gotra: v })}
+          />
+        </div>
+        <div className="ff">
+          <label>Father&apos;s Gotra</label>
+          <CustomSelect
+            value={data.fatherGotra}
+            options={FATHER_GOTRAS}
+            placeholder="Type gotra…"
+            header="Father's Gotra"
+            allowCustom
+            onChange={(v) => update({ fatherGotra: v })}
+          />
+        </div>
         <SelectF data={data} update={update} k="nakshatra" label="Nakshatra *" opts={NAKSHATRAS} />
         <SelectF data={data} update={update} k="rashi" label="Rashi (Moon Sign) *" opts={RASHIS} />
       </div>

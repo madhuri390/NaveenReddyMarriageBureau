@@ -1,6 +1,7 @@
 'use client';
 import { CSSProperties, ReactNode } from 'react';
 import { FormData, Patch } from './types';
+import { CustomSelect } from './CustomSelect';
 
 type StrKey = {
   [K in keyof FormData]: FormData[K] extends string ? K : never;
@@ -45,22 +46,23 @@ export function TextF({
 }
 
 export function SelectF({
-  data, update, k, label, opts, span, placeholderOpt = 'Select', onAfter,
+  data, update, k, label, opts, span, placeholderOpt = 'Select', searchable, onAfter,
 }: Common & {
   opts: readonly string[];
   placeholderOpt?: string | null;
+  searchable?: boolean;
   onAfter?: (v: string) => void;
 }) {
   return (
     <div className="ff" style={span ? fullSpan : undefined}>
       <label>{label}</label>
-      <select
+      <CustomSelect
         value={data[k]}
-        onChange={(e) => { update({ [k]: e.target.value } as Patch); onAfter?.(e.target.value); }}
-      >
-        {placeholderOpt !== null && <option value="">{placeholderOpt}</option>}
-        {opts.map((o) => <option key={o} value={o}>{o}</option>)}
-      </select>
+        options={opts}
+        placeholder={placeholderOpt || 'Select'}
+        searchable={searchable}
+        onChange={(v) => { update({ [k]: v } as Patch); onAfter?.(v); }}
+      />
     </div>
   );
 }

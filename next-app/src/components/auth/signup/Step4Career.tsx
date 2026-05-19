@@ -1,6 +1,7 @@
 'use client';
 import { FormData, Patch } from './types';
 import { TextF, SelectF, TextAreaF } from './fields';
+import { CustomSelect } from './CustomSelect';
 import {
   SCHOOL_BOARDS, QUALIFICATIONS, PG_LEVELS, ENG_LEVELS, EMPLOYED_IN,
   COUNTRIES, getStateList, CITY_EX, DIETS, HABIT, formatIncomeDisplay,
@@ -40,18 +41,24 @@ export function Step4Career({ data, update }: { data: FormData; update: (p: Patc
           <TextF data={data} update={update} k="company" label="Company / Organisation" ph="e.g. TCS, HCL, Govt of TS" />
           <div className="ff" style={{ gridColumn: '1 / -1' }}>
             <label>Work Country</label>
-            <select value={data.workCountry} onChange={(e) => update({ workCountry: e.target.value, workState: e.target.value === 'India' ? 'Telangana' : '', workCity: '' })}>
-              <option value="">Select Country</option>
-              {COUNTRIES.map((c) => <option key={c}>{c}</option>)}
-            </select>
+            <CustomSelect
+              value={data.workCountry}
+              options={COUNTRIES}
+              placeholder="Select Country"
+              header="Work Country"
+              onChange={(v) => update({ workCountry: v, workState: v === 'India' ? 'Telangana' : '', workCity: '' })}
+            />
           </div>
           {wStates.length > 0 && (
             <div className="ff">
               <label>Work State / Province</label>
-              <select value={data.workState} onChange={(e) => update({ workState: e.target.value, workCity: '' })}>
-                <option value="">Select State</option>
-                {wStates.map((s) => <option key={s}>{s}</option>)}
-              </select>
+              <CustomSelect
+                value={data.workState}
+                options={wStates}
+                placeholder="Select State"
+                header="Work State"
+                onChange={(v) => update({ workState: v, workCity: '' })}
+              />
             </div>
           )}
           <TextF data={data} update={update} k="workCity" label="Work City" ph={wCityPh} />
@@ -70,15 +77,11 @@ export function Step4Career({ data, update }: { data: FormData; update: (p: Patc
           <SelectF data={data} update={update} k="diet" label="Diet *" opts={DIETS} />
           <div className="ff">
             <label>Smoking</label>
-            <select value={data.smoke} onChange={(e) => update({ smoke: e.target.value })}>
-              {HABIT.map((h) => <option key={h}>{h}</option>)}
-            </select>
+            <CustomSelect value={data.smoke} options={HABIT} placeholder="Select" header="Smoking" searchable={false} onChange={(v) => update({ smoke: v })} />
           </div>
           <div className="ff">
             <label>Drinking</label>
-            <select value={data.drink} onChange={(e) => update({ drink: e.target.value })}>
-              {HABIT.map((h) => <option key={h}>{h}</option>)}
-            </select>
+            <CustomSelect value={data.drink} options={HABIT} placeholder="Select" header="Drinking" searchable={false} onChange={(v) => update({ drink: v })} />
           </div>
         </div>
         <div className="g1">

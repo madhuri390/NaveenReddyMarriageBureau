@@ -1,6 +1,7 @@
 'use client';
 import { FormData, Patch } from './types';
 import { TextF, SelectF, TextAreaF } from './fields';
+import { CustomSelect } from './CustomSelect';
 import { PREF_HEIGHTS, PREF_EDU, PREF_INCOME, PREF_NRI } from './options';
 
 export function Step6Partner({ data, update }: { data: FormData; update: (p: Patch) => void }) {
@@ -23,9 +24,7 @@ export function Step6Partner({ data, update }: { data: FormData; update: (p: Pat
         <TextF data={data} update={update} k="ppLoc" label="Preferred Location" ph="e.g. Hyderabad, London, Any" />
         <div className="ff">
           <label>NRI Acceptable?</label>
-          <select value={data.ppNri} onChange={(e) => update({ ppNri: e.target.value })}>
-            {PREF_NRI.map((o) => <option key={o}>{o}</option>)}
-          </select>
+          <CustomSelect value={data.ppNri} options={PREF_NRI} placeholder="Select" header="NRI Acceptable?" searchable={false} onChange={(v) => update({ ppNri: v })} />
         </div>
       </div>
       <div className="g1">

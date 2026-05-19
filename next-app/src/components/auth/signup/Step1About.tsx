@@ -2,6 +2,7 @@
 import { FormData, Patch } from './types';
 import { DateWheelPicker } from '../DateWheelPicker';
 import { SelectF, TextF } from './fields';
+import { CustomSelect } from './CustomSelect';
 import {
   MS_CARDS, HEIGHTS, MOTHER_TONGUES, COMPLEXIONS, BODY_TYPES, BLOOD_GROUPS,
   TOB_HOURS, TOB_MINS,
@@ -55,20 +56,16 @@ export function Step1About({ data, update }: { data: FormData; update: (p: Patch
           <div className="ff">
             <label>Time of Birth <span style={{ fontSize: '0.72rem', fontFamily: "'EB Garamond',serif", fontStyle: 'italic', fontWeight: 'normal', color: 'var(--muted)' }}>(optional)</span></label>
             <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center' }}>
-              <select value={data.tobH} onChange={(e) => update({ tobH: e.target.value })} style={{ flex: 1, textAlign: 'center' }}>
-                <option value="">HH</option>
-                {TOB_HOURS.map((h) => <option key={h}>{h}</option>)}
-              </select>
+              <div style={{ flex: 1 }}>
+                <CustomSelect value={data.tobH} options={TOB_HOURS} placeholder="HH" header="Hour" searchable={false} onChange={(v) => update({ tobH: v })} />
+              </div>
               <span style={{ fontSize: '1.3rem', color: 'var(--muted)', fontWeight: 700, lineHeight: 1 }}>:</span>
-              <select value={data.tobM} onChange={(e) => update({ tobM: e.target.value })} style={{ flex: 1, textAlign: 'center' }}>
-                <option value="">MM</option>
-                {TOB_MINS.map((m) => <option key={m}>{m}</option>)}
-              </select>
-              <select value={data.tobAp} onChange={(e) => update({ tobAp: e.target.value })} style={{ flex: 1, textAlign: 'center' }}>
-                <option value="">AM/PM</option>
-                <option>AM</option>
-                <option>PM</option>
-              </select>
+              <div style={{ flex: 1 }}>
+                <CustomSelect value={data.tobM} options={TOB_MINS} placeholder="MM" header="Minute" searchable={false} onChange={(v) => update({ tobM: v })} />
+              </div>
+              <div style={{ flex: 1 }}>
+                <CustomSelect value={data.tobAp} options={['AM', 'PM']} placeholder="AM/PM" header="AM / PM" searchable={false} onChange={(v) => update({ tobAp: v })} />
+              </div>
             </div>
           </div>
           <TextF data={data} update={update} k="pob" label="Place of Birth" ph="e.g. Hyderabad" />

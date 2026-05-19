@@ -1,6 +1,7 @@
 'use client';
 import { FormData, Patch } from './types';
 import { TextF, SelectF } from './fields';
+import { CustomSelect } from './CustomSelect';
 import {
   FAMILY_TYPES, FAMILY_VALUES, FAMILY_STATUSES, FATHER_STATUSES,
   MOTHER_STATUSES, SIBLING_COUNTS,
@@ -23,25 +24,22 @@ export function Step5Family({
         <div className="g2">
           <div className="ff">
             <label>Family Type</label>
-            <select value={data.familyType} onChange={(e) => update({ familyType: e.target.value })}>
-              {FAMILY_TYPES.map((t) => <option key={t}>{t}</option>)}
-            </select>
+            <CustomSelect value={data.familyType} options={FAMILY_TYPES} placeholder="Select" header="Family Type" searchable={false} onChange={(v) => update({ familyType: v })} />
           </div>
           <div className="ff">
             <label>Family Values</label>
-            <select value={data.familyValues} onChange={(e) => update({ familyValues: e.target.value })}>
-              {FAMILY_VALUES.map((t) => <option key={t}>{t}</option>)}
-            </select>
+            <CustomSelect value={data.familyValues} options={FAMILY_VALUES} placeholder="Select" header="Family Values" searchable={false} onChange={(v) => update({ familyValues: v })} />
           </div>
           <div className="ff">
             <label>Family Status</label>
-            <select
+            <CustomSelect
               value={data.familyStatus}
-              onChange={(e) => { update({ familyStatus: e.target.value }); onFamilyStatus(e.target.value); }}
-            >
-              <option value="">Select</option>
-              {FAMILY_STATUSES.map((t) => <option key={t}>{t}</option>)}
-            </select>
+              options={FAMILY_STATUSES}
+              placeholder="Select"
+              header="Family Status"
+              searchable={false}
+              onChange={(v) => { update({ familyStatus: v }); onFamilyStatus(v); }}
+            />
           </div>
         </div>
       </div>
@@ -65,27 +63,19 @@ export function Step5Family({
         <div className="g2">
           <div className="ff">
             <label>Brothers</label>
-            <select value={data.brothers} onChange={(e) => update({ brothers: e.target.value })}>
-              {SIBLING_COUNTS.map((n) => <option key={n}>{n}</option>)}
-            </select>
+            <CustomSelect value={data.brothers} options={SIBLING_COUNTS} placeholder="Select" header="Brothers" searchable={false} onChange={(v) => update({ brothers: v })} />
           </div>
           <div className="ff">
             <label>Brothers Married</label>
-            <select value={data.brothersMarried} onChange={(e) => update({ brothersMarried: e.target.value })}>
-              {SIBLING_COUNTS.map((n) => <option key={n}>{n}</option>)}
-            </select>
+            <CustomSelect value={data.brothersMarried} options={SIBLING_COUNTS} placeholder="Select" header="Brothers Married" searchable={false} onChange={(v) => update({ brothersMarried: v })} />
           </div>
           <div className="ff">
             <label>Sisters</label>
-            <select value={data.sisters} onChange={(e) => update({ sisters: e.target.value })}>
-              {SIBLING_COUNTS.map((n) => <option key={n}>{n}</option>)}
-            </select>
+            <CustomSelect value={data.sisters} options={SIBLING_COUNTS} placeholder="Select" header="Sisters" searchable={false} onChange={(v) => update({ sisters: v })} />
           </div>
           <div className="ff">
             <label>Sisters Married</label>
-            <select value={data.sistersMarried} onChange={(e) => update({ sistersMarried: e.target.value })}>
-              {SIBLING_COUNTS.map((n) => <option key={n}>{n}</option>)}
-            </select>
+            <CustomSelect value={data.sistersMarried} options={SIBLING_COUNTS} placeholder="Select" header="Sisters Married" searchable={false} onChange={(v) => update({ sistersMarried: v })} />
           </div>
           <TextF data={data} update={update} k="propertyValue" span label={<>Total Property Value <small style={{ color: 'var(--muted)', fontWeight: 'normal', fontStyle: 'italic' }}>(optional)</small></>} ph="e.g. 2 Crores, 50 Lakhs, Agricultural land" />
         </div>
